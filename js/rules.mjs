@@ -70,8 +70,10 @@ export function evaluateCart(cart, shop, zone) {
     bottles += q;
     lines.push({ sku, kind: 'wine', name: w.name, qty: q, unit: w.price, total: q * w.price });
   }
-  if (bottles > 0 && bottles < shop.wineMinimum) {
-    errors.push({ field: 'wine', message: `Wine is sold by at least ${shop.wineMinimum} bottles. You have ${bottles}, add ${shop.wineMinimum - bottles} more (you can mix wines).` });
+  // Wine on its own needs a case of at least wineMinimum bottles.
+  // With arrosticini in the order, any number of bottles can be added.
+  if (bottles > 0 && bottles < shop.wineMinimum && !qty) {
+    errors.push({ field: 'wine', message: `Wine on its own is sold from ${shop.wineMinimum} bottles. You have ${bottles}: add ${shop.wineMinimum - bottles} more (you can mix wines), or add arrosticini to your order and keep any number of bottles.` });
   }
   for (const v of cart.vouchers || []) {
     const value = Number(v.value);

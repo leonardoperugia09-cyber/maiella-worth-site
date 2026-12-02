@@ -53,7 +53,10 @@ $('[data-a-add]').onclick = () => {
   const err = checkArrosticini(qty, shop, zone() || 'london');
   $('[data-a-error]').textContent = err || '';
   if (err) return;
-  const c = getCart(); c.arrosticini = qty; setCart(c); paintA();
+  const first = !getCart().arrosticini;
+  const c = getCart(); c.arrosticini = qty; setCart(c); paintA(); paintW();
+  // Offer the wine straight after the arrosticini, as the owner asked.
+  if (first) $('#wine').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 };
 paintA();
 
@@ -62,11 +65,15 @@ const wines = getCart().wines;
 const meter = $('[data-bottle-meter]');
 function paintW() {
   const total = Object.values(wines).reduce((s, n) => s + n, 0);
+  const withArrosticini = getCart().arrosticini > 0;
+  $('[data-addon-note]').hidden = !withArrosticini;
+  meter.hidden = withArrosticini;
   $$('.bm-cells span', meter).forEach((s, i) => s.classList.toggle('on', i < total));
   meter.classList.toggle('done', total >= shop.wineMinimum);
   $('[data-bottle-text]').textContent = total >= shop.wineMinimum
     ? `${total} bottles, ready to add.`
-    : total ? `${total} of ${shop.wineMinimum}: add ${shop.wineMinimum - total} more, any wine.` : `Choose ${shop.wineMinimum} bottles or more, mixed as you like.`;
+    : total ? `${total} of ${shop.wineMinimum}: add ${shop.wineMinimum - total} more, any wine, or add arrosticini to your order.` : `On its own, wine is sold from ${shop.wineMinimum} bottles, mixed as you like.`;
+  $('[data-w-add]').textContent = total === 1 ? 'Add 1 bottle to basket' : total ? `Add ${total} bottles to basket` : 'Add wine to basket';
   $$('[data-wine]').forEach((li) => {
     const n = wines[li.dataset.wine] || 0;
     $('[data-qty]', li).textContent = n; $('[data-dec]', li).disabled = n === 0; li.classList.toggle('picked', n > 0);
@@ -79,7 +86,7 @@ $$('[data-wine]').forEach((li) => {
 });
 $('[data-w-add]').onclick = () => {
   const c = getCart(); c.wines = { ...wines };
-  const err = evaluateCart({ wines: c.wines }, shop, 'london').errors.find((x) => x.field === 'wine');
+  const err = evaluateCart({ arrosticini: c.arrosticini, wines: c.wines }, shop, 'london').errors.find((x) => x.field === 'wine');
   $('[data-w-error]').textContent = err ? err.message : '';
   if (err) return;
   setCart(c);
@@ -96,5 +103,5 @@ function paintBar() {
   $('[data-bar-count]').textContent = `${n} item${n === 1 ? '' : 's'} in your basket`;
   $('[data-bar-total]').textContent = GBP(ev.subtotal);
 }
-document.addEventListener('cart:change', () => { paintBar(); paintA(); });
+document.addEventListener('cart:change', () => { paintBar(); paintA(); paintW(); });
 paintBar();

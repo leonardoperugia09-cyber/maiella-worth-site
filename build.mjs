@@ -73,7 +73,7 @@ function footer() {
     </div>
     <div>
       <h2 class="f-h">Delivery</h2>
-      <p>Arrosticini from ${shop.arrosticini.minimum} pieces in London and ${shop.arrosticini.minimumOutsideLondon} elsewhere in Great Britain, in steps of ${shop.arrosticini.step}. Wine from ${shop.wineMinimum} bottles, mixed as you like.</p>
+      <p>Arrosticini from ${shop.arrosticini.minimum} pieces in London and ${shop.arrosticini.minimumOutsideLondon} elsewhere in Great Britain, in steps of ${shop.arrosticini.step}. Add a bottle of wine to any arrosticini order, or buy wine on its own from ${shop.wineMinimum} bottles.</p>
       <p class="f-small">${ph(shop.delivery.note)}</p>
     </div>
   </div>
@@ -181,15 +181,23 @@ page({
   data: restaurantLd + `<script type="application/json" id="gallery-data">${JSON.stringify(gallery.photos)}</script>`,
   body: `
 <section class="hero">
-  <div class="hero-media"><img src="images/shopfront-night.webp" alt="Maiella Worth at night on Wandsworth Road, the sign lit above the windows" fetchpriority="high"></div>
-  <div class="hero-inner wrap">
-    <p class="eyebrow light">Cucina abruzzese · Wandsworth Road, London</p>
-    <h1 class="hero-title">${esc(site.tagline)}</h1>
-    <p class="hero-lead">${esc(site.intro)}</p>
-    <div class="hero-ctas">
-      <a class="btn btn-light" href="#story">Discover our story</a>
-      <a class="btn btn-ghost-light" href="#menu">Explore our menu</a>
-    </div>
+  <div class="tri-head">
+    <h1 class="tri-title">${esc(site.tagline)}</h1>
+    <p>Cucina abruzzese between Clapham and Battersea</p>
+  </div>
+  <div class="tri">
+    <a class="tri-panel" href="story.html">
+      <img src="images/pasta-machine.webp" alt="" fetchpriority="high">
+      <span class="tri-copy"><span class="tri-h">Our story</span><span class="tri-p">A family kitchen from Abruzzo, with pasta made by hand every morning.</span><span class="btn btn-light">Discover our story ${arrow}</span></span>
+    </a>
+    <a class="tri-panel" href="#menu">
+      <img src="images/pappardelle-ragu.webp" alt="" fetchpriority="high">
+      <span class="tri-copy"><span class="tri-h">Menu</span><span class="tri-p">Antipasti, fresh pasta, pinsa and arrosticini from the grill.</span><span class="btn btn-light">Explore our menu ${arrow}</span></span>
+    </a>
+    <a class="tri-panel" href="shop.html">
+      <img src="images/arrosticini-hand.webp" alt="" fetchpriority="high">
+      <span class="tri-copy"><span class="tri-h">Online shop</span><span class="tri-p">Arrosticini delivered from ${shop.arrosticini.minimum} skewers, with a bottle of Abruzzese wine.</span><span class="btn btn-light">Order online ${arrow}</span></span>
+    </a>
   </div>
   <div class="hero-strip wrap">
     <p><span class="dot" aria-hidden="true"></span><span data-open-now>Open today</span></p>
@@ -237,11 +245,11 @@ page({
   <div class="feature-copy reveal">
     <p class="eyebrow light">The shop</p>
     <h2 class="h2">Arrosticini, delivered.</h2>
-    <p>${esc(shop.arrosticini.description)} Order from ${shop.arrosticini.minimum} skewers in London or ${shop.arrosticini.minimumOutsideLondon} across Great Britain, and add a case of Abruzzese wine to the same box.</p>
+    <p>${esc(shop.arrosticini.description)} Order from ${shop.arrosticini.minimum} skewers in London or ${shop.arrosticini.minimumOutsideLondon} across Great Britain, and add a bottle of Abruzzese wine to the same box.</p>
     <ul class="feature-facts">
       <li><strong>${shop.arrosticini.minimum}</strong><span>minimum in London</span></li>
       <li><strong>${shop.arrosticini.step}</strong><span>then in steps of</span></li>
-      <li><strong>${shop.wineMinimum}</strong><span>bottles, mixed</span></li>
+      <li><strong>${shop.arrosticini.minimumOutsideLondon}</strong><span>minimum outside London</span></li>
     </ul>
     <a class="btn btn-light" href="shop.html">Order online ${arrow}</a>
   </div>
@@ -362,7 +370,7 @@ const wineCards = shop.wines.map((w) => `<li class="wine reveal" data-wine="${es
 
 page({
   file: 'shop.html', current: 'shop.html', title: 'Shop: arrosticini and Abruzzese wine', image: 'images/arrosticini-hand.webp',
-  description: `Order arrosticini from ${a.minimum} pieces in London (${a.minimumOutsideLondon} elsewhere in Great Britain) and Abruzzese wine from ${shop.wineMinimum} bottles, delivered.`,
+  description: `Order arrosticini from ${a.minimum} pieces in London (${a.minimumOutsideLondon} elsewhere in Great Britain) with a bottle of Abruzzese wine, delivered.`,
   data: shopData,
   body: `${pageHead('Shop · Order online', 'Arrosticini and Abruzzese wine, delivered.', 'Enter your postcode first: the minimum order depends on where we deliver.', '')}
 <section class="shop-sec" data-shop>
@@ -402,8 +410,9 @@ page({
     <section class="wines-sec" id="wine" aria-labelledby="wine-h">
       <div class="sec-head">
         <div><p class="eyebrow">Abruzzese wine</p><h2 class="h2" id="wine-h">Add a bottle of Abruzzese wine to your order</h2></div>
-        <p>Mix any bottles you like. Wine is sold from ${shop.wineMinimum} bottles and travels in the same delivery as your arrosticini. <span class="muted">${ph(shop.winePriceNote)}</span></p>
+        <p>With arrosticini in your order, add as many bottles as you like, even just one. Wine on its own is sold from ${shop.wineMinimum} bottles, mixed as you like. It all travels in the same delivery. <span class="muted">${ph(shop.winePriceNote)}</span></p>
       </div>
+      <p class="addon-note" data-addon-note hidden>Your arrosticini are in the basket. Add a bottle to go with them: no minimum.</p>
       <div class="bottle-meter" data-bottle-meter><div class="bm-cells">${Array.from({ length: shop.wineMinimum }, () => '<span></span>').join('')}</div><p data-bottle-text>Choose ${shop.wineMinimum} bottles or more.</p></div>
       <ul class="wines">${wineCards}</ul>
       <p class="field-error" data-w-error role="alert"></p>
@@ -436,7 +445,7 @@ page({
         <h2 class="h4">How delivery works</h2>
         <ul>
           <li>Arrosticini: from ${a.minimum} in London, from ${a.minimumOutsideLondon} elsewhere in England, Scotland and Wales, in steps of ${a.step}.</li>
-          <li>Wine: at least ${shop.wineMinimum} bottles, any mix.</li>
+          <li>Wine: any number of bottles with arrosticini; on its own, at least ${shop.wineMinimum} bottles, any mix.</li>
           <li>Delivery: ${gbp(shop.delivery.london.fee)} in London, ${gbp(shop.delivery.uk.fee)} elsewhere. ${ph(shop.delivery.note)}</li>
           <li>Gift vouchers are sent by email and need no delivery.</li>
         </ul>
@@ -653,7 +662,7 @@ page({
 <p>Minimum order ${a.minimum} pieces for London addresses and ${a.minimumOutsideLondon} pieces for the rest of England, Scotland and Wales, in multiples of ${a.step}. The delivery area is decided from your postcode.</p>
 <p>${ph(a.detail)}</p>
 <h2 class="h3">Wine</h2>
-<p>Wine is sold in orders of at least ${shop.wineMinimum} bottles, which can be mixed. We sell alcohol only to people aged 18 or over and may ask for ID on delivery.</p>
+<p>Wine can be added in any quantity to an order that includes arrosticini. Ordered on its own, wine is sold from ${shop.wineMinimum} bottles, which can be mixed. We sell alcohol only to people aged 18 or over and may ask for ID on delivery.</p>
 <h2 class="h3" id="delivery">Delivery</h2>
 <p>London: ${gbp(shop.delivery.london.fee)}. Rest of England, Scotland and Wales: ${gbp(shop.delivery.uk.fee)}. We do not deliver to Northern Ireland, the Channel Islands or the Isle of Man.</p>
 <p>${ph(shop.delivery.note)}</p>

@@ -20,9 +20,17 @@ test('arrosticini plus wine in one basket, delivery added', () => {
   assert.equal(r.ok, true); assert.equal(r.delivery, shop.delivery.london.fee);
   assert.equal(r.subtotal, 150 * 1.75 + 6 * 34);
 });
-test('a single bottle added to arrosticini is still blocked', () => {
+test('a single bottle can be added to an arrosticini order', () => {
   const r = evaluateCart({ arrosticini: 150, wines: { 'jorio-montepulciano': 1 } }, shop, 'london');
+  assert.equal(r.ok, true); assert.equal(r.bottles, 1);
+});
+test('a single bottle on its own is blocked', () => {
+  const r = evaluateCart({ wines: { 'jorio-montepulciano': 1 } }, shop, 'london');
   assert.equal(r.ok, false); assert.ok(r.errors.some(e => e.field === 'wine'));
+});
+test('a bottle does not rescue an arrosticini order below the minimum', () => {
+  const r = evaluateCart({ arrosticini: 50, wines: { 'jorio-montepulciano': 1 } }, shop, 'london');
+  assert.equal(r.ok, false); assert.ok(r.errors.some(e => e.field === 'arrosticini'));
 });
 test('vouchers alone need no postcode or delivery', () => {
   const r = evaluateCart({ vouchers: [{ value: 50 }] }, shop, null);
