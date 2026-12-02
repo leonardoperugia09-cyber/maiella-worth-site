@@ -1,0 +1,26 @@
+{
+  "name": "Maiella Worth",
+  "tagline": "Abruzzo’s kitchen, on Wandsworth Road.",
+  "intro": "A family-run tavola calda between Clapham and Battersea. Fresh pasta made every morning, arrosticini off the grill and the wines of Abruzzo.",
+  "address": "789 Wandsworth Road, London",
+  "postcode": "SW8 3JQ",
+  "phone": "020 3685 4559",
+  "phoneIntl": "+442036854559",
+  "email": "maiellaworth2021@gmail.com",
+  "instagram": "https://www.instagram.com/maiellaworth/",
+  "reserveUrl": "https://www.maiellaworth.com/",
+  "hours": [
+    { "days": "Monday – Thursday", "time": "17:00 – 22:00" },
+    { "days": "Friday – Saturday", "time": "11:00 – 23:00" },
+    { "days": "Sunday", "time": "11:00 – 21:00" }
+  ],
+  "menuPdf": "menu/a-la-carte.pdf",
+  "story": {
+    "lead": "Maiella Worth is an authentic family-run restaurant proudly serving traditional dishes from Abruzzo.",
+    "body": [
+      "Our menu is crafted using the freshest and most authentic ingredients, inspired by the culinary traditions of Abruzzo, in central Italy. Our speciality is pasta, freshly made on site every morning.",
+      "The dishes come from the region and so do the glasses beside them: Montepulciano, Pecorino, Cerasuolo and Trebbiano, and a glass of Genziana to finish."
+    ],
+    "family": "[TO BE PROVIDED BY OWNER: who founded Maiella Worth, where in Abruzzo the family comes from, and when the restaurant opened.]"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "intro": "Our kitchen handles all 14 major allergens. Please tell your server about any allergy or dietary requirement before you order, every time you visit.",
+  "allergens": ["Celery", "Cereals containing gluten", "Crustaceans", "Eggs", "Fish", "Lupin", "Milk", "Molluscs", "Mustard", "Tree nuts", "Peanuts", "Sesame", "Soya", "Sulphur dioxide and sulphites"],
+  "dietary": "Vegetarian dishes are on the menu, including Chitarrina al pomodoro, Tagliatelle pesto and the Margherita and Veggie pinsa. [TO CONFIRM BY OWNER: vegan and gluten-free options.]",
+  "crossContact": "Fresh pasta is made in our kitchen with wheat flour and eggs. We cannot guarantee that any dish is free from traces of allergens.",
+  "chartPdf": "",
+  "dishes": []
+}

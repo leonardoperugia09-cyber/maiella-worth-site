@@ -1,0 +1,12 @@
+{
+  "intro": "Birthdays, graduations, long family lunches and evenings for the office. We set the tables, open the Abruzzese wines and cook the dishes we cook every day.",
+  "offering": "[TO CONFIRM BY OWNER: capacity, private-hire options, set menus and minimum spend.]",
+  "types": [
+    { "id": "birthday", "name": "Birthday celebrations", "image": "images/cheers.webp", "text": "A long table, arrosticini in the terracotta pot and a cake at the end. Tell us the age, we light the candles.", "offer": "Sharing menus with antipasto, fresh pasta and arrosticini. [TO CONFIRM BY OWNER]" },
+    { "id": "graduation", "name": "Graduation parties", "image": "images/friends-laughing.webp", "text": "Celebrate the degree with the people who got you through it, Abruzzo style, with a glass of Montepulciano.", "offer": "Group menus and a toast on arrival. [TO CONFIRM BY OWNER]" },
+    { "id": "private-dinner", "name": "Private dinners", "image": "images/table-set.webp", "text": "An evening for your guests only, with a menu built around the table and wines chosen for each course.", "offer": "Tasting menus with wine pairing, like our Abruzzo wine evenings. [TO CONFIRM BY OWNER]" },
+    { "id": "family", "name": "Family celebrations", "image": "images/table-dishes.webp", "text": "Christenings, anniversaries, Sunday lunch with everyone. Plates in the middle, as it’s done at home.", "offer": "Family-style service with dishes to share. [TO CONFIRM BY OWNER]" },
+    { "id": "corporate", "name": "Corporate events", "image": "images/four-guests.webp", "text": "Team lunches, client dinners and business lunches, served quickly at lunch or slowly in the evening.", "offer": "Business lunch and dinner menus, invoices for companies. [TO CONFIRM BY OWNER]" },
+    { "id": "other", "name": "Other private occasions", "image": "images/two-guests.webp", "text": "An engagement, a farewell, a wine tasting with friends. Tell us the idea and we will plan it with you.", "offer": "Bespoke menus on request. [TO CONFIRM BY OWNER]" }
+  ]
+}

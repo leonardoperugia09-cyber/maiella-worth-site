@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop: arrosticini and Abruzzese wine · Maiella Worth</title>
+<meta name="description" content="Order arrosticini from 100 pieces in London (500 elsewhere in Great Britain) and Abruzzese wine from 6 bottles, delivered.">
+
+<meta property="og:title" content="Shop: arrosticini and Abruzzese wine · Maiella Worth">
+<meta property="og:description" content="Order arrosticini from 100 pieces in London (500 elsewhere in Great Britain) and Abruzzese wine from 6 bottles, delivered.">
+<meta property="og:image" content="images/arrosticini-hand.webp">
+<meta name="theme-color" content="#2a1b12">
+<link rel="icon" href="images/logo-mask.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/json" id="shop-data">{"currency":"GBP","arrosticini":{"sku":"arrosticini","name":"Arrosticini","description":"Traditional Abruzzese sheep skewers, cut and threaded by hand in our kitchen.","detail":"[TO CONFIRM BY OWNER: how the arrosticini are supplied for delivery (raw/vacuum-packed or cooked), shelf life and storage.]","image":"images/arrosticini-hand.webp","pricePerPiece":1.75,"priceNote":"[TO CONFIRM BY OWNER: £1.75 is the restaurant menu price per skewer; set the delivery price here.]","minimum":100,"step":50,"minimumOutsideLondon":500},"delivery":{"london":{"label":"London delivery","fee":8.5},"uk":{"label":"UK delivery outside London","fee":19.5},"note":"[TO CONFIRM BY OWNER: delivery fees, delivery days and lead time. The fees shown are placeholders.]","countries":["GB"]},"wineMinimum":6,"wines":[{"sku":"jorio-montepulciano","name":"Jorio Montepulciano d’Abruzzo DOC","producer":"Umani Ronchi","style":"Red","description":"Montepulciano d’Abruzzo, the red that goes on the table with arrosticini.","price":22,"image":"images/wines/jorio-montepulciano.webp"},{"sku":"la-valentina-spelt","name":"Spelt Montepulciano d’Abruzzo Riserva","producer":"La Valentina","style":"Red","description":"Riserva with soft tannins and red fruit. We pour it with lamb at our wine dinners.","price":34,"image":"images/wines/la-valentina-spelt.webp"},{"sku":"radica-pecorino","name":"Pecorino Terre di Chieti","producer":"Vigneti Radica","style":"White","description":"Organic white with structure and body. Lovely with truffle and fresh pasta.","price":24,"image":"images/wines/radica-pecorino.webp"},{"sku":"tre-gemme-renascenzia","name":"Renascenzia Cerasuolo d’Abruzzo Superiore DOC","producer":"Tenuta Tre Gemme","style":"Rosé","description":"Cerasuolo, Abruzzo’s deep cherry rosé. Fresh, with red berries.","price":26,"image":"images/wines/tre-gemme-renascenzia.webp"}],"winePriceNote":"[TO CONFIRM BY OWNER: wine prices are placeholders.]","vouchers":{"values":[25,50,75,100,150],"validityMonths":12,"terms":"Redeemable at Maiella Worth, 789 Wandsworth Road, London, against food and drink. Valid for 12 months from purchase. Single use. Not exchangeable for cash. [TO CONFIRM BY OWNER]"}}</script>
+<script type="module" src="js/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <a class="brand" href="index.html" aria-label="Maiella Worth, home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Maiella Worth</span></a>
+  <nav class="nav-main" id="nav-main" aria-label="Main"><ul><li><a class="nav-link" href="index.html">Home</a></li><li><a class="nav-link" href="story.html">Our story</a></li><li class="has-menu"><button type="button" class="nav-link" aria-expanded="false" aria-controls="food-menu" data-dropdown>Food menu <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <ul class="dropdown" id="food-menu"><li><a href="menu/a-la-carte.pdf" target="_blank" rel="noopener">À la carte <span class="dd-note">PDF, opens in a new tab</span></a></li></ul></li><li><a class="nav-link" href="shop.html" aria-current="page">Shop</a></li><li><a class="nav-link" href="events.html">Events</a></li><li><a class="nav-link" href="vouchers.html">Gift vouchers</a></li><li><a class="nav-link" href="contact.html">Contact</a></li></ul></nav>
+  <div class="nav-actions">
+    <a class="cart-link" href="cart.html" aria-label="Basket, 0 items" data-cart-link><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" data-cart-count>0</span></a>
+    <a class="btn btn-order" href="shop.html">Order online</a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="nav-main" data-burger><span></span><span></span><span class="sr">Menu</span></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  
+  <div class="wrap page-head-inner">
+    <p class="eyebrow">Shop · Order online</p>
+    <h1 class="display">Arrosticini and Abruzzese wine, delivered.</h1>
+    <p class="lead">Enter your postcode first: the minimum order depends on where we deliver.</p>
+  </div>
+</section>
+<section class="shop-sec" data-shop>
+  <div class="wrap">
+    <form class="pc-bar" data-postcode-form novalidate>
+      <label for="pc">Delivery postcode</label>
+      <input id="pc" name="postcode" autocomplete="postal-code" placeholder="e.g. SW8 3JQ" required>
+      <button class="btn btn-dark" type="submit">Check delivery</button>
+      <p class="pc-result" data-postcode-result role="status" aria-live="polite">London: from 100 arrosticini. Rest of England, Scotland and Wales: from 500.</p>
+    </form>
+
+    <article class="product" id="arrosticini">
+      <div class="product-img"><img src="images/arrosticini-hand.webp" alt="Arrosticini skewers" loading="lazy"></div>
+      <div class="product-body">
+        <p class="eyebrow">The house speciality</p>
+        <h2 class="h2">Arrosticini</h2>
+        <p>Traditional Abruzzese sheep skewers, cut and threaded by hand in our kitchen.</p>
+        <p class="muted"><mark class="ph" title="Placeholder for the owner">TO CONFIRM BY OWNER: how the arrosticini are supplied for delivery (raw/vacuum-packed or cooked), shelf life and storage.</mark></p>
+        <p class="price-line"><span class="price">£1.75</span> per skewer <span class="muted"><mark class="ph" title="Placeholder for the owner">TO CONFIRM BY OWNER: £1.75 is the restaurant menu price per skewer; set the delivery price here.</mark></span></p>
+        <div class="skewer-builder" data-arrosticini>
+          <div class="sb-top">
+            <div class="stepper big" data-stepper>
+              <button type="button" data-dec aria-label="50 fewer arrosticini">−50</button>
+              <output aria-live="polite" data-qty>100</output>
+              <button type="button" data-inc aria-label="50 more arrosticini">+50</button>
+            </div>
+            <p class="sb-total"><span data-a-total>£175.00</span></p>
+          </div>
+          <div class="skewers" data-skewers aria-hidden="true"></div>
+          <p class="sb-legend">Each line is 50 skewers. <span data-a-rule></span></p>
+          <p class="field-error" data-a-error role="alert"></p>
+          <button type="button" class="btn btn-dark wide" data-a-add>Add arrosticini to basket</button>
+        </div>
+      </div>
+    </article>
+
+    <section class="wines-sec" id="wine" aria-labelledby="wine-h">
+      <div class="sec-head">
+        <div><p class="eyebrow">Abruzzese wine</p><h2 class="h2" id="wine-h">Add a bottle of Abruzzese wine to your order</h2></div>
+        <p>Mix any bottles you like. Wine is sold from 6 bottles and travels in the same delivery as your arrosticini. <span class="muted"><mark class="ph" title="Placeholder for the owner">TO CONFIRM BY OWNER: wine prices are placeholders.</mark></span></p>
+      </div>
+      <div class="bottle-meter" data-bottle-meter><div class="bm-cells"><span></span><span></span><span></span><span></span><span></span><span></span></div><p data-bottle-text>Choose 6 bottles or more.</p></div>
+      <ul class="wines"><li class="wine reveal" data-wine="jorio-montepulciano">
+  <div class="wine-img"><img src="images/wines/jorio-montepulciano.webp" alt="Bottle of Jorio Montepulciano d’Abruzzo DOC" loading="lazy"></div>
+  <div class="wine-body">
+    <p class="wine-style">Red · Umani Ronchi</p>
+    <h3 class="h4">Jorio Montepulciano d’Abruzzo DOC</h3>
+    <p>Montepulciano d’Abruzzo, the red that goes on the table with arrosticini.</p>
+    <div class="wine-buy">
+      <span class="price">£22.00</span>
+      <div class="stepper" data-stepper>
+        <button type="button" data-dec aria-label="One bottle less of Jorio Montepulciano d’Abruzzo DOC">−</button>
+        <output aria-live="polite" data-qty>0</output>
+        <button type="button" data-inc aria-label="One bottle more of Jorio Montepulciano d’Abruzzo DOC">+</button>
+      </div>
+    </div>
+  </div>
+</li><li class="wine reveal" data-wine="la-valentina-spelt">
+  <div class="wine-img"><img src="images/wines/la-valentina-spelt.webp" alt="Bottle of Spelt Montepulciano d’Abruzzo Riserva" loading="lazy"></div>
+  <div class="wine-body">
+    <p class="wine-style">Red · La Valentina</p>
+    <h3 class="h4">Spelt Montepulciano d’Abruzzo Riserva</h3>
+    <p>Riserva with soft tannins and red fruit. We pour it with lamb at our wine dinners.</p>
+    <div class="wine-buy">
+      <span class="price">£34.00</span>
+      <div class="stepper" data-stepper>
+        <button type="button" data-dec aria-label="One bottle less of Spelt Montepulciano d’Abruzzo Riserva">−</button>
+        <output aria-live="polite" data-qty>0</output>
+        <button type="button" data-inc aria-label="One bottle more of Spelt Montepulciano d’Abruzzo Riserva">+</button>
+      </div>
+    </div>
+  </div>
+</li><li class="wine reveal" data-wine="radica-pecorino">
+  <div class="wine-img"><img src="images/wines/radica-pecorino.webp" alt="Bottle of Pecorino Terre di Chieti" loading="lazy"></div>
+  <div class="wine-body">
+    <p class="wine-style">White · Vigneti Radica</p>
+    <h3 class="h4">Pecorino Terre di Chieti</h3>
+    <p>Organic white with structure and body. Lovely with truffle and fresh pasta.</p>
+    <div class="wine-buy">
+      <span class="price">£24.00</span>
+      <div class="stepper" data-stepper>
+        <button type="button" data-dec aria-label="One bottle less of Pecorino Terre di Chieti">−</button>
+        <output aria-live="polite" data-qty>0</output>
+        <button type="button" data-inc aria-label="One bottle more of Pecorino Terre di Chieti">+</button>
+      </div>
+    </div>
+  </div>
+</li><li class="wine reveal" data-wine="tre-gemme-renascenzia">
+  <div class="wine-img"><img src="images/wines/tre-gemme-renascenzia.webp" alt="Bottle of Renascenzia Cerasuolo d’Abruzzo Superiore DOC" loading="lazy"></div>
+  <div class="wine-body">
+    <p class="wine-style">Rosé · Tenuta Tre Gemme</p>
+    <h3 class="h4">Renascenzia Cerasuolo d’Abruzzo Superiore DOC</h3>
+    <p>Cerasuolo, Abruzzo’s deep cherry rosé. Fresh, with red berries.</p>
+    <div class="wine-buy">
+      <span class="price">£26.00</span>
+      <div class="stepper" data-stepper>
+        <button type="button" data-dec aria-label="One bottle less of Renascenzia Cerasuolo d’Abruzzo Superiore DOC">−</button>
+        <output aria-live="polite" data-qty>0</output>
+        <button type="button" data-inc aria-label="One bottle more of Renascenzia Cerasuolo d’Abruzzo Superiore DOC">+</button>
+      </div>
+    </div>
+  </div>
+</li></ul>
+      <p class="field-error" data-w-error role="alert"></p>
+      <div class="center"><button type="button" class="btn btn-dark" data-w-add>Add wine to basket</button></div>
+    </section>
+
+    <aside class="also">
+      <a href="vouchers.html"><span class="eyebrow">Gift vouchers</span><span class="h4">Give a dinner at Maiella <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+      <a href="terms.html#delivery"><span class="eyebrow">Delivery</span><span class="h4">£8.50 in London, £19.50 elsewhere <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+    </aside>
+  </div>
+  <div class="basket-bar" data-basket-bar hidden>
+    <p><span data-bar-count></span> · <strong data-bar-total></strong></p>
+    <a class="btn btn-light" href="cart.html">View basket <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <svg class="ridge ridge-footer" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 L90 48 L160 52 L250 30 L310 38 L400 16 L455 26 L520 6 L585 20 L640 14 L720 32 L790 24 L860 40 L950 30 L1040 46 L1120 40 L1200 50"/></svg>
+  <div class="wrap footer-grid">
+    <div class="f-brand">
+      <span class="brand-mark big" aria-hidden="true"></span>
+      <p class="f-tag">Abruzzo’s kitchen, on Wandsworth Road.</p>
+      <a class="btn btn-light" href="https://www.maiellaworth.com/" target="_blank" rel="noopener">Book a table <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div>
+      <h2 class="f-h">Find us</h2>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=Maiella%20Worth%20789%20Wandsworth%20Road%2C%20London%20SW8%203JQ" target="_blank" rel="noopener">789 Wandsworth Road, London<br>SW8 3JQ</a></p>
+      <p><a href="tel:+442036854559">020 3685 4559</a><br><a href="mailto:maiellaworth2021@gmail.com">maiellaworth2021@gmail.com</a></p>
+      <p class="f-social"><a href="https://www.instagram.com/maiellaworth/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg> Instagram</a></p>
+    </div>
+    <div>
+      <h2 class="f-h">Opening hours</h2>
+      <ul class="f-hours"><li><span>Monday – Thursday</span><span>17:00 – 22:00</span></li><li><span>Friday – Saturday</span><span>11:00 – 23:00</span></li><li><span>Sunday</span><span>11:00 – 21:00</span></li></ul>
+    </div>
+    <div>
+      <h2 class="f-h">Delivery</h2>
+      <p>Arrosticini from 100 pieces in London and 500 elsewhere in Great Britain, in steps of 50. Wine from 6 bottles, mixed as you like.</p>
+      <p class="f-small"><mark class="ph" title="Placeholder for the owner">TO CONFIRM BY OWNER: delivery fees, delivery days and lead time. The fees shown are placeholders.</mark></p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© 2026 Maiella Worth</p>
+    <ul>
+      <li><a href="allergens.html">Allergens</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="vouchers.html">Gift vouchers</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-close" data-lb-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-prev" data-lb-prev aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+  <figure><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
+  <button type="button" class="lb-next" data-lb-next aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+</div>
+</body>
+</html>

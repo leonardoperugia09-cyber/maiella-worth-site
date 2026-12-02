@@ -1,0 +1,159 @@
+# Content editor for Maiella Worth (Decap CMS).
+# Open https://YOUR-SITE/admin/ and log in with GitHub. Every save rebuilds the site.
+backend:
+  name: github
+  repo: leonardoperugia09-cyber/maiella-worth-site   # move to the restaurant’s own GitHub account at handover
+  branch: main
+
+media_folder: images/uploads
+public_folder: images/uploads
+site_url: /
+locale: en
+
+collections:
+  - name: pages
+    label: Website content
+    files:
+      - name: site
+        label: Restaurant details and story
+        file: content/site.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: tagline, label: Tagline (home page), widget: string }
+          - { name: intro, label: Short introduction, widget: text }
+          - { name: address, label: Address, widget: string }
+          - { name: postcode, label: Postcode, widget: string }
+          - { name: phone, label: Phone (as shown), widget: string }
+          - { name: phoneIntl, label: "Phone (international, e.g. +44...)", widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: instagram, label: Instagram link, widget: string }
+          - { name: reserveUrl, label: Table booking link, widget: string }
+          - name: hours
+            label: Opening hours
+            widget: list
+            fields:
+              - { name: days, label: Days, widget: string }
+              - { name: time, label: Time, widget: string }
+          - { name: menuPdf, label: "À la carte menu (PDF)", widget: file, media_library: { config: { multiple: false } }, hint: "Upload a new PDF to replace the menu. It opens in a new tab from FOOD MENU → À LA CARTE." }
+          - name: story
+            label: Our story
+            widget: object
+            fields:
+              - { name: lead, label: Opening sentence, widget: text }
+              - { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+              - { name: family, label: Family story, widget: text }
+
+      - name: menu
+        label: Menu highlights (home page and the printable menu)
+        file: content/menu.json
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: note, label: Note, widget: text }
+          - name: sections
+            label: Sections
+            widget: list
+            fields:
+              - { name: name, label: Section, widget: string }
+              - name: items
+                label: Dishes
+                widget: list
+                fields:
+                  - { name: name, label: Dish, widget: string }
+                  - { name: description, label: Description, widget: string, required: false }
+                  - { name: price, label: "Price (£, numbers only)", widget: string, required: false }
+
+      - name: shop
+        label: Shop, prices and gift vouchers
+        file: content/shop.json
+        fields:
+          - { name: currency, label: Currency, widget: hidden, default: GBP }
+          - name: arrosticini
+            label: Arrosticini
+            widget: object
+            fields:
+              - { name: sku, label: Code, widget: hidden }
+              - { name: name, label: Name, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: detail, label: Supply and storage details, widget: text }
+              - { name: image, label: Photo, widget: image }
+              - { name: pricePerPiece, label: "Price per skewer (£)", widget: number, value_type: float, step: 0.05 }
+              - { name: priceNote, label: Price note, widget: string, required: false }
+              - { name: minimum, label: Minimum in London, widget: number, value_type: int }
+              - { name: step, label: Sold in steps of, widget: number, value_type: int }
+              - { name: minimumOutsideLondon, label: Minimum outside London, widget: number, value_type: int }
+          - name: delivery
+            label: Delivery
+            widget: object
+            fields:
+              - { name: london, label: London, widget: object, fields: [ { name: label, label: Label, widget: string }, { name: fee, label: "Fee (£)", widget: number, value_type: float } ] }
+              - { name: uk, label: Rest of Great Britain, widget: object, fields: [ { name: label, label: Label, widget: string }, { name: fee, label: "Fee (£)", widget: number, value_type: float } ] }
+              - { name: note, label: Delivery information, widget: text }
+              - { name: countries, label: Countries, widget: hidden }
+          - { name: wineMinimum, label: Minimum bottles of wine, widget: number, value_type: int }
+          - name: wines
+            label: Wines
+            widget: list
+            fields:
+              - { name: sku, label: "Code (lowercase, no spaces, never change once sold)", widget: string }
+              - { name: name, label: Wine, widget: string }
+              - { name: producer, label: Producer, widget: string }
+              - { name: style, label: Style, widget: select, options: [Red, White, Rosé, Sparkling] }
+              - { name: description, label: Description, widget: text }
+              - { name: price, label: "Price per bottle (£)", widget: number, value_type: float }
+              - { name: image, label: Bottle photo, widget: image }
+          - { name: winePriceNote, label: Wine price note, widget: string, required: false }
+          - name: vouchers
+            label: Gift vouchers
+            widget: object
+            fields:
+              - { name: values, label: "Voucher values (£)", widget: list, field: { name: value, label: Value, widget: number, value_type: int } }
+              - { name: validityMonths, label: Valid for (months), widget: number, value_type: int }
+              - { name: terms, label: Terms, widget: text }
+
+      - name: events
+        label: Events
+        file: content/events.json
+        fields:
+          - { name: intro, label: Introduction, widget: text }
+          - { name: offering, label: What we offer, widget: text }
+          - name: types
+            label: Event types
+            widget: list
+            fields:
+              - { name: id, label: "Code (lowercase)", widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: image, label: Photo, widget: image }
+              - { name: text, label: Description, widget: text }
+              - { name: offer, label: Offer, widget: text }
+
+      - name: allergens
+        label: Allergens
+        file: content/allergens.json
+        fields:
+          - { name: intro, label: Introduction, widget: text }
+          - { name: allergens, label: Allergens handled, widget: list, field: { name: a, label: Allergen, widget: string } }
+          - { name: dietary, label: Dietary options, widget: text }
+          - { name: crossContact, label: Cross-contact warning, widget: text }
+          - { name: chartPdf, label: Allergen chart (PDF), widget: file, required: false }
+          - name: dishes
+            label: Allergens by dish
+            widget: list
+            required: false
+            fields:
+              - { name: dish, label: Dish, widget: string }
+              - name: contains
+                label: Contains
+                widget: select
+                multiple: true
+                options: ["Celery", "Cereals containing gluten", "Crustaceans", "Eggs", "Fish", "Lupin", "Milk", "Molluscs", "Mustard", "Tree nuts", "Peanuts", "Sesame", "Soya", "Sulphur dioxide and sulphites"]
+
+      - name: gallery
+        label: Photo gallery
+        file: content/gallery.json
+        fields:
+          - name: photos
+            label: Photos
+            widget: list
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: alt, label: Description (for screen readers), widget: string }

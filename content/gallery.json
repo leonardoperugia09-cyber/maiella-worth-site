@@ -1,0 +1,16 @@
+{
+  "photos": [
+    { "image": "images/arrosticini-hand.webp", "alt": "A bunch of arrosticini skewers fresh off the grill" },
+    { "image": "images/pouring-white.webp", "alt": "A glass of Abruzzese white poured at the bar" },
+    { "image": "images/pasta-fresh.webp", "alt": "Fresh pappardelle and spaghetti alla chitarra on the board" },
+    { "image": "images/table-aperitivo.webp", "alt": "Tables laid with cured meats, cheese and wine" },
+    { "image": "images/gnocchi-truffle.webp", "alt": "Gnocchi alla boscaiola with fresh black truffle" },
+    { "image": "images/sign-night.webp", "alt": "The Maiella Worth sign lit at night on Wandsworth Road" },
+    { "image": "images/pappardelle-ragu.webp", "alt": "Pappardelle with twelve-hour lamb ragù" },
+    { "image": "images/wines-menu.webp", "alt": "Abruzzese wines beside the wooden menu book" },
+    { "image": "images/vongole.webp", "alt": "Chitarrina alle vongole" },
+    { "image": "images/cheers.webp", "alt": "Guests raising their glasses at a long table" },
+    { "image": "images/tiramisu.webp", "alt": "Homemade tiramisù" },
+    { "image": "images/pasta-machine.webp", "alt": "Spaghetti alla chitarra coming through the pasta machine" }
+  ]
+}

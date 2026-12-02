@@ -1,0 +1,66 @@
+{
+  "currency": "GBP",
+  "arrosticini": {
+    "sku": "arrosticini",
+    "name": "Arrosticini",
+    "description": "Traditional Abruzzese sheep skewers, cut and threaded by hand in our kitchen.",
+    "detail": "[TO CONFIRM BY OWNER: how the arrosticini are supplied for delivery (raw/vacuum-packed or cooked), shelf life and storage.]",
+    "image": "images/arrosticini-hand.webp",
+    "pricePerPiece": 1.75,
+    "priceNote": "[TO CONFIRM BY OWNER: £1.75 is the restaurant menu price per skewer; set the delivery price here.]",
+    "minimum": 100,
+    "step": 50,
+    "minimumOutsideLondon": 500
+  },
+  "delivery": {
+    "london": { "label": "London delivery", "fee": 8.5 },
+    "uk": { "label": "UK delivery outside London", "fee": 19.5 },
+    "note": "[TO CONFIRM BY OWNER: delivery fees, delivery days and lead time. The fees shown are placeholders.]",
+    "countries": ["GB"]
+  },
+  "wineMinimum": 6,
+  "wines": [
+    {
+      "sku": "jorio-montepulciano",
+      "name": "Jorio Montepulciano d’Abruzzo DOC",
+      "producer": "Umani Ronchi",
+      "style": "Red",
+      "description": "Montepulciano d’Abruzzo, the red that goes on the table with arrosticini.",
+      "price": 22,
+      "image": "images/wines/jorio-montepulciano.webp"
+    },
+    {
+      "sku": "la-valentina-spelt",
+      "name": "Spelt Montepulciano d’Abruzzo Riserva",
+      "producer": "La Valentina",
+      "style": "Red",
+      "description": "Riserva with soft tannins and red fruit. We pour it with lamb at our wine dinners.",
+      "price": 34,
+      "image": "images/wines/la-valentina-spelt.webp"
+    },
+    {
+      "sku": "radica-pecorino",
+      "name": "Pecorino Terre di Chieti",
+      "producer": "Vigneti Radica",
+      "style": "White",
+      "description": "Organic white with structure and body. Lovely with truffle and fresh pasta.",
+      "price": 24,
+      "image": "images/wines/radica-pecorino.webp"
+    },
+    {
+      "sku": "tre-gemme-renascenzia",
+      "name": "Renascenzia Cerasuolo d’Abruzzo Superiore DOC",
+      "producer": "Tenuta Tre Gemme",
+      "style": "Rosé",
+      "description": "Cerasuolo, Abruzzo’s deep cherry rosé. Fresh, with red berries.",
+      "price": 26,
+      "image": "images/wines/tre-gemme-renascenzia.webp"
+    }
+  ],
+  "winePriceNote": "[TO CONFIRM BY OWNER: wine prices are placeholders.]",
+  "vouchers": {
+    "values": [25, 50, 75, 100, 150],
+    "validityMonths": 12,
+    "terms": "Redeemable at Maiella Worth, 789 Wandsworth Road, London, against food and drink. Valid for 12 months from purchase. Single use. Not exchangeable for cash. [TO CONFIRM BY OWNER]"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "maiella-worth",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/rules.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "stripe": "^23.2.0"
+  }
+}
