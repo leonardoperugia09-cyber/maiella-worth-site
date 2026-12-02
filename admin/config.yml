@@ -61,6 +61,7 @@ collections:
                   - { name: name, label: Dish, widget: string }
                   - { name: description, label: Description, widget: string, required: false }
                   - { name: price, label: "Price (£, numbers only)", widget: string, required: false }
+                  - { name: image, label: "Photo (shown on hover)", widget: image, required: false }
 
       - name: shop
         label: Shop, prices and gift vouchers

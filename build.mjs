@@ -95,13 +95,19 @@ function footer() {
 </div>`;
 }
 
-function page({ file, title, description, body, current, image = 'images/shopfront-night.webp', noindex = false, data = '' }) {
+// Opening sequence on the home page: once per visit, never with reduced motion.
+// The overlay leaves by CSS animation alone, so it can never trap the page.
+const introHead = `<script>try{if(!sessionStorage.getItem("mw-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-run");sessionStorage.setItem("mw-intro","1")}}catch(e){}</script>`;
+const introBody = `<div class="intro" aria-hidden="true"><div class="intro-inner"><span class="brand-mark intro-mark"></span><svg class="intro-ridge" viewBox="0 0 1200 64" preserveAspectRatio="none"><path d="M0 56 L90 48 L160 52 L250 30 L310 38 L400 16 L455 26 L520 6 L585 20 L640 14 L720 32 L790 24 L860 40 L950 30 L1040 46 L1120 40 L1200 50"/></svg><p class="intro-word">Maiella Worth</p></div></div>`;
+
+function page({ file, title, description, body, current, image = 'images/shopfront-night.webp', noindex = false, data = '', intro = false }) {
   const t = title ? `${title} · Maiella Worth` : `Maiella Worth · Abruzzese restaurant on Wandsworth Road, London`;
   const html = `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
+${intro ? introHead : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(description)}">
@@ -115,10 +121,12 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/motion.css">
 ${data}
 <script type="module" src="js/app.mjs"></script>
 </head>
 <body>
+${intro ? introBody : ''}
 ${header(current)}
 <main id="main">
 ${body}
@@ -169,14 +177,16 @@ const videoBlock = (cta = true) => `
 // ---------- HOME ----------
 const menuTabs = menu.sections.map((s, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(s.name)}</button>`).join('');
 const menuPanels = menu.sections.map((s, i) => `<div class="menu-panel" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}"${i ? ' hidden' : ''}>
-  <ul class="menu-list">${s.items.map((it) => `<li><div class="mi-top"><span class="mi-name">${esc(it.name)}</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">${it.price ? '£' + esc(it.price) : 'Ask us'}</span></div>${it.description ? `<p class="mi-desc">${esc(it.description)}</p>` : ''}</li>`).join('')}</ul>
+  <ul class="menu-list">${s.items.map((it) => `<li${it.image ? ` data-peek="${esc(it.image)}"` : ''}><div class="mi-top"><span class="mi-name">${esc(it.name)}</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">${it.price ? '£' + esc(it.price) : 'Ask us'}</span></div>${it.description ? `<p class="mi-desc">${esc(it.description)}</p>` : ''}</li>`).join('')}</ul>
 </div>`).join('');
 const galleryItems = gallery.photos.map((p, i) => `<li><button type="button" class="g-item" data-lb-open="${i}"><img src="${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy"></button></li>`).join('');
 const eventCards = events.types.map((t, i) => `<li class="reveal"><a class="ev-card" href="events.html#${esc(t.id)}"><img src="${esc(t.image)}" alt="" loading="lazy"><span class="ev-name">${esc(t.name)}</span>${arrow}</a></li>`).join('');
 const allergenChips = allergens.allergens.map((a) => `<li>${esc(a)}</li>`).join('');
+const marqueeWords = ['Arrosticini', 'Chitarra', 'Pallotte cace e ove', 'Montepulciano', 'Pecorino', 'Cerasuolo', 'Genziana', 'Pescara'];
+const marquee = (cls = '') => `<div class="marquee ${cls}" aria-hidden="true" data-marquee><div class="mq-track">${[0, 1].map(() => `<div class="mq-set">${marqueeWords.map((w, i) => `<span class="${i % 2 ? 'mq-it' : ''}">${w}</span><i class="mq-sep"></i>`).join('')}</div>`).join('')}</div></div>`;
 
 page({
-  file: 'index.html', current: 'index.html',
+  file: 'index.html', current: 'index.html', intro: true,
   description: `${site.intro} ${fullAddress}.`,
   data: restaurantLd + `<script type="application/json" id="gallery-data">${JSON.stringify(gallery.photos)}</script>`,
   body: `
@@ -224,6 +234,28 @@ page({
   </div>
 </section>
 
+<section class="journey" data-scrub aria-labelledby="journey-h">
+  <div class="journey-pin">
+    <div class="journey-photos" aria-hidden="true">
+      <img class="jp jp-1" src="images/pappardelle-dough.webp" alt="" loading="lazy">
+      <img class="jp jp-2" src="images/arrosticini-hand.webp" alt="" loading="lazy">
+      <img class="jp jp-3" src="images/shopfront-night.webp" alt="" loading="lazy">
+    </div>
+    <h2 class="sr" id="journey-h">From Pescara to Wandsworth Road</h2>
+    <div class="journey-type" aria-hidden="true">
+      <p class="jt jt-from"><em>da</em> Pescara</p>
+      <svg class="journey-ridge" viewBox="0 0 1200 64" preserveAspectRatio="none"><path pathLength="1" d="M0 56 L90 48 L160 52 L250 30 L310 38 L400 16 L455 26 L520 6 L585 20 L640 14 L720 32 L790 24 L860 40 L950 30 L1040 46 L1120 40 L1200 50"/></svg>
+      <p class="jt jt-to"><em>a</em> Wandsworth Road</p>
+    </div>
+    <div class="journey-meta">
+      <p><strong>Pescara</strong><span>42.46° N · 14.22° E</span></p>
+      <p class="journey-km"><strong data-km>1,475</strong><span>km, Adriatic to South London</span></p>
+      <p><strong>London SW8</strong><span>51.47° N · 0.15° W</span></p>
+    </div>
+    <p class="journey-cap">${ph(site.story.family.replace(/\s*\[[^\]]*\]/g, ''))} The recipes travelled with them.</p>
+  </div>
+</section>
+
 <section class="menu-sec" id="menu">
   <div class="wrap menu-grid">
     <div class="menu-intro reveal">
@@ -255,14 +287,19 @@ page({
   </div>
 </section>
 
+${marquee()}
+
 ${videoBlock()}
 
-<section class="gallery-sec" aria-labelledby="gallery-h">
-  <div class="wrap gallery-head">
-    <div><p class="eyebrow">Gallery</p><h2 class="h2" id="gallery-h">At the table</h2></div>
-    <div class="g-ctrls"><button type="button" class="round" data-g-prev aria-label="Scroll photos left">${arrow}</button><button type="button" class="round" data-g-next aria-label="Scroll photos right">${arrow}</button></div>
+<section class="gallery-sec" aria-labelledby="gallery-h" data-hscroll>
+  <div class="hs-pin">
+    <div class="wrap gallery-head">
+      <div><p class="eyebrow">Gallery</p><h2 class="h2" id="gallery-h">At the table</h2></div>
+      <div class="g-ctrls"><button type="button" class="round" data-g-prev aria-label="Scroll photos left">${arrow}</button><button type="button" class="round" data-g-next aria-label="Scroll photos right">${arrow}</button></div>
+    </div>
+    <ul class="gallery" data-gallery tabindex="0" aria-label="Photos, scroll sideways">${galleryItems}</ul>
+    <div class="wrap hs-foot" aria-hidden="true"><span class="hs-bar"><span data-hs-bar></span></span><span class="hs-hint">Keep scrolling</span></div>
   </div>
-  <ul class="gallery" data-gallery tabindex="0" aria-label="Photos, scroll sideways">${galleryItems}</ul>
 </section>
 
 <section class="events-sec">

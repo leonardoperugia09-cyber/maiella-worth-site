@@ -2,6 +2,7 @@ import { getCart, countItems } from './cart.mjs';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const lockScroll = (on) => { document.body.style.overflow = on ? 'hidden' : ''; document.dispatchEvent(new CustomEvent('scroll-lock', { detail: on })); };
 
 // Nav: transparent over a photo header, solid elsewhere and after scrolling.
 const nav = $('[data-nav]');
@@ -13,7 +14,7 @@ const burger = $('[data-burger]'), main = $('#nav-main');
 burger.addEventListener('click', () => {
   const open = burger.getAttribute('aria-expanded') !== 'true';
   burger.setAttribute('aria-expanded', open); main.classList.toggle('open', open);
-  nav.classList.toggle('menu-open', open); document.body.style.overflow = open ? 'hidden' : ''; setSolid();
+  nav.classList.toggle('menu-open', open); lockScroll(open); setSolid();
 });
 $$('[data-dropdown]').forEach((b) => {
   const li = b.parentElement;
@@ -66,8 +67,8 @@ if (gal) {
   const lb = $('[data-lightbox]'), img = $('[data-lb-img]'), cap = $('[data-lb-cap]');
   let idx = 0, opener = null;
   const show = (i) => { idx = (i + photos.length) % photos.length; img.src = photos[idx].image; img.alt = photos[idx].alt; cap.textContent = photos[idx].alt; };
-  const close = () => { lb.hidden = true; document.body.style.overflow = ''; opener?.focus(); };
-  $$('[data-lb-open]').forEach((b) => b.addEventListener('click', () => { opener = b; show(+b.dataset.lbOpen); lb.hidden = false; document.body.style.overflow = 'hidden'; $('[data-lb-close]').focus(); }));
+  const close = () => { lb.hidden = true; lockScroll(false); opener?.focus(); };
+  $$('[data-lb-open]').forEach((b) => b.addEventListener('click', () => { opener = b; show(+b.dataset.lbOpen); lb.hidden = false; lockScroll(true); $('[data-lb-close]').focus(); }));
   $('[data-lb-close]').onclick = close; $('[data-lb-prev]').onclick = () => show(idx - 1); $('[data-lb-next]').onclick = () => show(idx + 1);
   lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
   document.addEventListener('keydown', (e) => {
@@ -109,6 +110,7 @@ $$('[data-form]').forEach((form) => form.addEventListener('submit', async (e) =>
 $$('[data-enquire]').forEach((a) => a.addEventListener('click', () => { const s = $('[data-event-select]'); if (s) s.value = a.dataset.enquire; }));
 
 // Page-specific code.
+import('./motion.mjs');
 if ($('[data-shop]')) import('./shop.mjs');
 if ($('[data-cart-page]')) import('./cart-page.mjs');
 if ($('[data-voucher-form]')) import('./vouchers.mjs');
