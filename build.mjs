@@ -208,7 +208,7 @@ const heroSlides = [
   ['images/wines-table.webp', 'Abruzzese wines beside the wooden Maiella menu book'],
   ['images/table-set.webp', 'A table laid in the dining room'],
   ['images/pasta-machine.webp', 'Spaghetti alla chitarra coming through the pasta machine'],
-  ['images/pouring-red.webp', 'Montepulciano poured at the table']
+  ['images/arrosticini-table.webp', 'Arrosticini held over the table with red wine']
 ];
 page({
   file: 'index.html', current: 'index.html', bare: true,
@@ -314,7 +314,7 @@ const accItems = [
     <ul class="acc-opts">${f.options.map((o) => `<li><b>${esc(o.name)}</b><small>${esc(o.time)}</small><span>${esc(o.price)}</span></li>`).join('')}</ul>
     <p>${esc(f.extras)}</p>
     <div class="btn-row">${pdfButton('The Festive Menu', f.pdf, 'btn btn-gold')}<a class="btn btn-outline" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book · ${esc(f.note)}</a></div>`],
-  ['allergens', ['Allergens', '& diets'], 'images/table-dishes.webp', `
+  ['allergens', ['Allergens', '& diets'], 'images/pallotte-sauce.webp', `
     <h2 class="acc-title">Allergens &amp; dietary information</h2>
     <p>${ph(allergens.intro)}</p>
     <p class="muted">${ph(allergens.crossContact)}</p>
@@ -568,7 +568,9 @@ ${weeklyBlock}
 
 // ---------- GALLERY ----------
 const morePhotos = [
-  ['images/pallotte-sauce.webp', 'Pallotte cace e ove in tomato sauce'],
+  ['images/pallotte-sauce.webp', 'Pallotte cace e ove in tomato sauce'], ['images/pappardelle-plate.webp', 'Fresh pappardelle with ragù'],
+  ['images/arrosticini-table.webp', 'Arrosticini held over the table with red wine'], ['images/arrosticino-hand.webp', 'An arrosticino held by hand'],
+  ['images/arrosticino-evening.webp', 'Arrosticino in the evening light'],
   ['images/shopfront-night.webp', 'Maiella Worth at night on Wandsworth Road'], ['images/logo-lit.webp', 'The Maiella Worth logo lit up inside the restaurant'],
   ['images/table-set.webp', 'A table laid for dinner'], ['images/table-glasses.webp', 'Arrosticini in the terracotta pot with red wine'],
   ['images/friends-table.webp', 'Friends around a table at Maiella'], ['images/salumi.webp', 'Abruzzese cured meats'],
