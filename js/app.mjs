@@ -50,6 +50,10 @@ if (openEl) {
   if (!open) openEl.previousElementSibling?.classList.add('closed');
 }
 
+// Food page: a link to menu.html#private-events (etc.) opens that heading.
+const openFromHash = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') d.open = true; };
+openFromHash(); addEventListener('hashchange', openFromHash);
+
 // Menu tabs.
 const tabs = $$('[role="tab"]');
 const pick = (t) => tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
