@@ -28,7 +28,7 @@ async function start() {
       lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     } catch { lenis = null; }
   }
-  const navH = () => $('[data-nav]')?.offsetHeight || 76;
+  const navH = () => (innerWidth >= 1024 ? 8 : ($('[data-nav]')?.offsetHeight || 64));
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]:not(.skip)');
     if (!a || !lenis) return;

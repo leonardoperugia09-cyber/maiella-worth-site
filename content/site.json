@@ -8,19 +8,49 @@
   "phoneIntl": "+442036854559",
   "email": "maiellaworth2021@gmail.com",
   "instagram": "https://www.instagram.com/maiellaworth/",
-  "reserveUrl": "https://www.maiellaworth.com/",
+  "reserveUrl": "https://www.opentable.co.uk/r/maiella-worth-reservations-london?restref=283605&lang=en-GB&ot_source=Restaurant%20website",
   "hours": [
-    { "days": "Monday – Thursday", "time": "17:00 – 22:00" },
-    { "days": "Friday – Saturday", "time": "11:00 – 23:00" },
-    { "days": "Sunday", "time": "11:00 – 21:00" }
+    {
+      "days": "Monday – Thursday",
+      "time": "5pm – 10pm"
+    },
+    {
+      "days": "Friday – Saturday",
+      "time": "11am – 11pm"
+    },
+    {
+      "days": "Sunday",
+      "time": "11am – 9pm"
+    }
   ],
   "menuPdf": "menu/a-la-carte.pdf",
   "story": {
     "lead": "Maiella Worth is an authentic family-run restaurant proudly serving traditional dishes from Abruzzo.",
     "body": [
-      "Our menu is crafted using the freshest and most authentic ingredients, inspired by the culinary traditions of Abruzzo, in central Italy. Our speciality is pasta, freshly made on site every morning.",
-      "The dishes come from the region and so do the glasses beside them: Montepulciano, Pecorino, Cerasuolo and Trebbiano, and a glass of Genziana to finish."
+      "Our mission is to offer high-quality food to all those who wish to combine a warm, welcoming atmosphere with skilful cooking, creating an extraordinary dining experience.",
+      "We bring to London a genuine taste of Abruzzo, offering a different and unforgettable way to experience Italian cuisine."
     ],
     "family": "The family comes from Pescara, on the Adriatic coast of Abruzzo, where the Maiella stands on the horizon. [TO BE PROVIDED BY OWNER: who founded Maiella Worth and when the restaurant opened.]"
-  }
+  },
+  "heroTitle": "Welcome to Maiella Worth",
+  "heroIntro": "Located between Clapham and Battersea in south-west London, Maiella Worth is a family-run Italian restaurant. The perfect place to dine, drink, and socialise.",
+  "welcome": [
+    "Our menu is crafted using the freshest and most authentic ingredients, inspired by the rich culinary traditions of Abruzzo, in central Italy.",
+    "Our speciality is pasta, freshly made on-site every morning.",
+    "The menu features traditional dishes from the region, complemented by typical wines and drinks from Abruzzo."
+  ],
+  "whatsapp": "+447450444330",
+  "facebook": "https://www.facebook.com/profile.php?id=61581222896477",
+  "weekly": [
+    {
+      "title": "A Taste of Abruzzo · Every Tuesday",
+      "text": "Step into the heart of Abruzzo every Tuesday at Maiella Worth. For £35 per person (minimum 2 guests), enjoy a curated dinner inspired by our region’s authentic flavours: Antipasto Maiella, Arrosticini Nº30 — traditional lamb skewers, focaccia & roasted potatoes, and a 500ml jug of wine to share. To end on a true Abruzzese note, we offer a complimentary glass of Genziana, our signature herbal liqueur.",
+      "image": "images/salumi.webp"
+    },
+    {
+      "title": "Coffee for £2",
+      "text": "Every day — 11am to 5pm. Follow us on Instagram and enjoy any coffee for just £2!",
+      "image": "images/table-glasses.webp"
+    }
+  ]
 }

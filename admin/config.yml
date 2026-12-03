@@ -27,6 +27,18 @@ collections:
           - { name: phoneIntl, label: "Phone (international, e.g. +44...)", widget: string }
           - { name: email, label: Email, widget: string }
           - { name: instagram, label: Instagram link, widget: string }
+          - { name: facebook, label: Facebook link, widget: string }
+          - { name: whatsapp, label: "WhatsApp number for Let's Chat (e.g. +44...)", widget: string }
+          - { name: heroTitle, label: Home page title, widget: string }
+          - { name: heroIntro, label: Home page introduction, widget: text }
+          - { name: welcome, label: Welcome paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+          - name: weekly
+            label: Weekly offers (home and events pages)
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: image, label: Photo, widget: image }
           - { name: reserveUrl, label: Table booking link, widget: string }
           - name: hours
             label: Opening hours
@@ -42,6 +54,77 @@ collections:
               - { name: lead, label: Opening sentence, widget: text }
               - { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
               - { name: family, label: Family story, widget: text }
+
+      - name: food
+        label: Food & Menu page, events and PDFs
+        file: content/food.json
+        fields:
+          - name: essence
+            label: Opening quote (over the video)
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: quote, label: Quote, widget: text }
+              - { name: signature, label: Signature, widget: string }
+          - name: philosophy
+            label: Culinary philosophy
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: lead, label: Lead, widget: string }
+              - { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+          - name: sections
+            label: "Sections (À la carte, Offers, Business)"
+            widget: list
+            fields:
+              - { name: id, label: Code, widget: hidden }
+              - { name: title, label: Title, widget: string }
+              - { name: lead, label: Lead, widget: string }
+              - { name: body, label: Paragraphs, widget: list, required: false, field: { name: p, label: Paragraph, widget: text } }
+              - { name: tags, label: "Tags (separated by ·)", widget: string, required: false }
+              - { name: button, label: Button text, widget: string }
+              - { name: pdf, label: "PDF (leave empty to show 'coming soon')", widget: file, required: false, media_library: { config: { multiple: false } } }
+              - { name: image, label: Photo, widget: image }
+          - name: events
+            label: Private events
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: lead, label: Lead, widget: string }
+              - { name: body, label: Paragraphs, widget: list, field: { name: p, label: Paragraph, widget: text } }
+              - { name: occasionsTitle, label: Occasions heading, widget: string }
+              - { name: occasions, label: Occasions, widget: list, field: { name: o, label: Occasion, widget: string } }
+              - { name: tagline, label: Closing line, widget: string }
+              - name: menus
+                label: Event menus (PDFs)
+                widget: list
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: pdf, label: "PDF (leave empty to show 'coming soon')", widget: file, required: false, media_library: { config: { multiple: false } } }
+              - { name: image, label: Photo, widget: image }
+          - name: featured
+            label: Featured event (e.g. New Year's Eve)
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: date, label: Date, widget: string }
+              - { name: subtitle, label: Subtitle, widget: string }
+              - name: options
+                label: Options
+                widget: list
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: time, label: Time, widget: string }
+                  - { name: price, label: Price, widget: string }
+              - { name: extras, label: Extras, widget: list, field: { name: x, label: Extra, widget: string } }
+              - { name: note, label: Note, widget: text, required: false }
+              - { name: pdf, label: PDF, widget: file, required: false, media_library: { config: { multiple: false } } }
+              - name: menu
+                label: Menu
+                widget: list
+                fields:
+                  - { name: course, label: Course, widget: string }
+                  - { name: dishes, label: Dishes, widget: list, field: { name: d, label: Dish, widget: string } }
 
       - name: menu
         label: Menu highlights (home page and the printable menu)

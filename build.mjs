@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL('./content/' + f, import.meta.url), 'utf8'));
 const site = read('site.json'), shop = read('shop.json'), events = read('events.json');
-const allergens = read('allergens.json'), gallery = read('gallery.json'), menu = read('menu.json');
+const allergens = read('allergens.json'), gallery = read('gallery.json'), menu = read('menu.json'), food = read('food.json');
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Text in [square brackets] is information the owner still has to give: show it clearly marked.
@@ -13,6 +13,7 @@ const gbp = (n) => '£' + Number(n).toFixed(2);
 const year = new Date().getFullYear();
 const fullAddress = `${site.address} ${site.postcode}`;
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Maiella Worth ' + fullAddress);
+const waUrl = 'https://wa.me/' + site.whatsapp.replace(/\D/g, '');
 
 const ridge = (cls = '') => `<svg class="ridge ${cls}" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 L90 48 L160 52 L250 30 L310 38 L400 16 L455 26 L520 6 L585 20 L640 14 L720 32 L790 24 L860 40 L950 30 L1040 46 L1120 40 L1200 50"/></svg>`;
 const arrow = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
@@ -20,6 +21,8 @@ const icon = {
   chevron: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
   bag: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   ig: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>',
+  fb: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>',
+  wa: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9 9.5c.4 2 2.5 4.1 4.5 4.5l1.2-1.1 1.8.8-.4 1.6c-3.4.5-7.4-3.5-6.9-6.9l1.6-.4.8 1.8L9 9.5z"/></svg>',
   phone: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A16 16 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>',
   mail: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>',
   pin: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
@@ -29,51 +32,61 @@ const icon = {
 };
 
 const NAV = [
-  ['index.html', 'Home'], ['story.html', 'Our story'], ['menu', 'Food menu'], ['shop.html', 'Shop'],
-  ['events.html', 'Events'], ['vouchers.html', 'Gift vouchers'], ['contact.html', 'Contact']
+  ['index.html', 'Home'], ['story.html', 'Our Story'], ['menu.html', 'Food & Menu'], ['events.html', 'Events'],
+  ['gallery.html', 'Gallery'], ['shop.html', 'Shop'], ['vouchers.html', 'Gift Vouchers'], ['contact.html', 'Contact']
 ];
 
+// A PDF button: opens the PDF in a new tab, or shows a marked placeholder until the owner sends it.
+const pdfButton = (label, pdf, cls = 'btn btn-light') => pdf
+  ? `<a class="${cls}" href="${esc(pdf)}" target="_blank" rel="noopener">${icon.pdf} ${esc(label)}</a>`
+  : `<span class="${cls} is-soon" aria-disabled="true">${icon.pdf} ${esc(label)} <mark class="ph" title="Placeholder for the owner">PDF coming soon</mark></span>`;
+
 function header(current) {
-  const items = NAV.map(([href, label]) => {
-    if (href === 'menu') return `<li class="has-menu"><button type="button" class="nav-link" aria-expanded="false" aria-controls="food-menu" data-dropdown>${label} ${icon.chevron}</button>
-      <ul class="dropdown" id="food-menu"><li><a href="${esc(site.menuPdf)}" target="_blank" rel="noopener">À la carte <span class="dd-note">PDF, opens in a new tab</span></a></li></ul></li>`;
-    return `<li><a class="nav-link" href="${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a></li>`;
-  }).join('');
+  const items = NAV.map(([href, label], i) => `<li><a class="side-link" href="${href}"${current === href ? ' aria-current="page"' : ''}><span class="side-n">${String(i + 1).padStart(2, '0')}</span>${label}</a></li>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
-<header class="nav" data-nav>
-  <a class="brand" href="index.html" aria-label="Maiella Worth, home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Maiella Worth</span></a>
-  <nav class="nav-main" id="nav-main" aria-label="Main"><ul>${items}</ul></nav>
-  <div class="nav-actions">
-    <a class="cart-link" href="cart.html" aria-label="Basket, 0 items" data-cart-link>${icon.bag}<span class="cart-count" data-cart-count>0</span></a>
-    <a class="btn btn-order" href="shop.html">Order online</a>
-    <button type="button" class="burger" aria-expanded="false" aria-controls="nav-main" data-burger><span></span><span></span><span class="sr">Menu</span></button>
-  </div>
-</header>`;
+<aside class="side" data-nav>
+  <a class="side-brand" href="index.html" aria-label="Maiella Worth, home"><span class="brand-mark" aria-hidden="true"></span><span class="side-name">Maiella Worth</span></a>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="side-nav" data-burger><span></span><span></span><span class="sr">Menu</span></button>
+  <nav class="side-nav" id="side-nav" aria-label="Main">
+    <ul>${items}</ul>
+    <div class="side-foot">
+      <a class="btn btn-gold wide" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a Table</a>
+      <a class="side-cart" href="cart.html" data-cart-link aria-label="Basket, 0 items">${icon.bag} Basket <span class="cart-count" data-cart-count></span></a>
+      <p class="side-addr">${esc(site.address)}<br>${esc(site.postcode)}</p>
+    </div>
+  </nav>
+</aside>
+<div class="topbar">
+  <a class="soc" href="${esc(site.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${icon.ig}</a>
+  <a class="soc" href="${esc(site.facebook)}" target="_blank" rel="noopener" aria-label="Facebook">${icon.fb}</a>
+  <a class="btn btn-touch" href="mailto:${esc(site.email)}">${icon.mail}<span>Get in Touch</span></a>
+</div>
+<a class="chat" href="${waUrl}" target="_blank" rel="noopener" aria-label="Let's Chat on WhatsApp">${icon.wa}<span>Let's Chat</span></a>`;
 }
 
 function footer() {
   const hours = site.hours.map((h) => `<li><span>${esc(h.days)}</span><span>${esc(h.time)}</span></li>`).join('');
   return `<footer class="footer">
-  ${ridge('ridge-footer')}
   <div class="wrap footer-grid">
     <div class="f-brand">
       <span class="brand-mark big" aria-hidden="true"></span>
-      <p class="f-tag">${esc(site.tagline)}</p>
-      <a class="btn btn-light" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a table ${arrow}</a>
+      <p class="f-tag">${esc(site.heroTitle)}</p>
+      <a class="btn btn-light" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a Table ${arrow}</a>
     </div>
     <div>
       <h2 class="f-h">Find us</h2>
       <p><a href="${mapsUrl}" target="_blank" rel="noopener">${esc(site.address)}<br>${esc(site.postcode)}</a></p>
       <p><a href="tel:${esc(site.phoneIntl)}">${esc(site.phone)}</a><br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
-      <p class="f-social"><a href="${esc(site.instagram)}" target="_blank" rel="noopener">${icon.ig} Instagram</a></p>
+      <p class="f-social"><a href="${esc(site.instagram)}" target="_blank" rel="noopener">${icon.ig} Instagram</a> <a href="${esc(site.facebook)}" target="_blank" rel="noopener">${icon.fb} Facebook</a></p>
     </div>
     <div>
       <h2 class="f-h">Opening hours</h2>
       <ul class="f-hours">${hours}</ul>
+      <p class="f-small">Dine in or take away.</p>
     </div>
     <div>
-      <h2 class="f-h">Delivery</h2>
-      <p>Arrosticini from ${shop.arrosticini.minimum} pieces in London and ${shop.arrosticini.minimumOutsideLondon} elsewhere in Great Britain, in steps of ${shop.arrosticini.step}. Add a bottle of wine to any arrosticini order, or buy wine on its own from ${shop.wineMinimum} bottles.</p>
+      <h2 class="f-h">Online shop</h2>
+      <p>Arrosticini from ${shop.arrosticini.minimum} pieces in London and ${shop.arrosticini.minimumOutsideLondon} elsewhere in Great Britain, with Abruzzese wine.</p>
       <p class="f-small">${ph(shop.delivery.note)}</p>
     </div>
   </div>
@@ -95,19 +108,19 @@ function footer() {
 </div>`;
 }
 
-// Opening sequence on the home page: once per visit, never with reduced motion.
+// Opening sequence: once per visit, skippable, never with reduced motion.
 // The overlay leaves by CSS animation alone, so it can never trap the page.
 const introHead = `<script>try{if(!sessionStorage.getItem("mw-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-run");sessionStorage.setItem("mw-intro","1")}}catch(e){}</script>`;
-const introBody = `<div class="intro" aria-hidden="true"><div class="intro-inner"><span class="brand-mark intro-mark"></span><svg class="intro-ridge" viewBox="0 0 1200 64" preserveAspectRatio="none"><path d="M0 56 L90 48 L160 52 L250 30 L310 38 L400 16 L455 26 L520 6 L585 20 L640 14 L720 32 L790 24 L860 40 L950 30 L1040 46 L1120 40 L1200 50"/></svg><p class="intro-word">Maiella Worth</p></div></div>`;
+const introBody = `<div class="intro" aria-hidden="true"><div class="intro-inner"><span class="brand-mark intro-mark"></span><p class="intro-word">Maiella Worth</p><span class="intro-line"></span><p class="intro-sub">Cucina Abruzzese · London</p></div><button type="button" class="intro-skip" onclick="document.documentElement.classList.add('intro-done','intro-skipped')">Skip</button></div>`;
 
-function page({ file, title, description, body, current, image = 'images/shopfront-night.webp', noindex = false, data = '', intro = false }) {
-  const t = title ? `${title} · Maiella Worth` : `Maiella Worth · Abruzzese restaurant on Wandsworth Road, London`;
+function page({ file, title, description, body, current, image = 'images/shopfront-night.webp', noindex = false, data = '' }) {
+  const t = title ? `${title} · Maiella Worth` : `Maiella Worth · Italian restaurant between Clapham and Battersea, London`;
   const html = `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
-${intro ? introHead : ''}
+${introHead}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(description)}">
@@ -115,23 +128,24 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${esc(t)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(image)}">
-<meta name="theme-color" content="#2a1b12">
+<meta name="theme-color" content="#0c0b0a">
 <link rel="icon" href="images/logo-mask.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/theme.css">
 ${data}
 <script type="module" src="js/app.mjs"></script>
 </head>
 <body>
-${intro ? introBody : ''}
+${introBody}
 ${header(current)}
 <main id="main">
 ${body}
-</main>
 ${footer()}
+</main>
 </body>
 </html>
 `;
@@ -142,7 +156,7 @@ const restaurantLd = `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Restaurant', name: site.name, servesCuisine: 'Italian, Abruzzese',
   telephone: site.phoneIntl, email: site.email, image: 'images/shopfront-night.webp',
   address: { '@type': 'PostalAddress', streetAddress: site.address.replace(/, London$/, ''), addressLocality: 'London', postalCode: site.postcode, addressCountry: 'GB' },
-  sameAs: [site.instagram]
+  sameAs: [site.instagram, site.facebook]
 })}</script>`;
 const shopData = `<script type="application/json" id="shop-data">${JSON.stringify(shop).replace(/</g, '\\u003c')}</script>`;
 
@@ -156,84 +170,120 @@ const pageHead = (eyebrow, title, lead, img) => `
     ${lead ? `<p class="lead">${lead}</p>` : ''}
   </div>
 </section>`;
-
-const videoBlock = (cta = true) => `
-<section class="video-sec band-dark">
-  <div class="wrap video-grid">
-    <div class="video-frame" data-video>
-      <video src="video/business-lunch.mp4" poster="video/business-lunch-poster.jpg" preload="none" playsinline aria-label="Business lunch at Maiella Worth: kitchen, arrosticini, pasta and wine"></video>
-      <button type="button" class="video-play" data-video-play aria-label="Play the business lunch film">${icon.play}<span>Play the film</span></button>
+const allergenChips = allergens.allergens.map((a) => `<li>${esc(a)}</li>`).join('');
+const f = food.featured;
+const featuredBlock = `
+<section class="nye" id="new-years-eve" aria-labelledby="nye-h">
+  <div class="nye-lights" aria-hidden="true"></div>
+  <div class="wrap nye-grid">
+    <div class="nye-copy reveal">
+      <p class="eyebrow">${esc(f.date)}</p>
+      <h2 class="nye-title" id="nye-h">New Year's <em>Eve</em></h2>
+      <p class="nye-sub">${esc(f.subtitle)}</p>
+      <ul class="nye-opts">${f.options.map((o, i) => `<li><span class="nye-n">0${i + 1}</span><div><b>${esc(o.name)}</b><small>${esc(o.time)}</small></div><span class="nye-price">${esc(o.price)}<small>per person</small></span></li>`).join('')}</ul>
+      <p class="nye-extras">${esc(f.extras)}</p>
+      <div class="btn-row">${pdfButton('The Festive Menu', f.pdf, 'btn btn-gold')}<a class="btn btn-light" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book · ${esc(f.note)}</a></div>
     </div>
-    <div class="video-copy reveal">
-      <p class="eyebrow">Business lunch</p>
-      <h2 class="h2">Lunch for the office.</h2>
-      <p>Carpaccio and fresh pasta, arrosticini off the grill, lamb shank, fish of the day and Abruzzese wine poured at the table. Quick when you need to get back, slow when the meeting can wait.</p>
-      <p class="muted">${ph('[TO CONFIRM BY OWNER: business lunch days, times and price.]')}</p>
-      ${cta ? `<a class="btn btn-light" href="events.html#corporate">Plan a business lunch ${arrow}</a>` : ''}
+    <div class="nye-menu reveal">
+      ${f.menu.map((c) => `<div class="nye-course"><p class="eyebrow">${esc(c.course)}</p><ul>${c.dishes.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>`).join('')}
     </div>
+  </div>
+</section>`;
+const weeklyBlock = `
+<section class="weekly" aria-labelledby="weekly-h">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow">Every week</p><h2 class="h2" id="weekly-h">At Maiella this week</h2></div></div>
+    <div class="weekly-grid">${site.weekly.map((w) => `<article class="wk reveal"><div class="wk-img"><img src="${esc(w.image)}" alt="" loading="lazy"></div><div class="wk-copy"><h3 class="h3">${esc(w.title)}</h3><p>${esc(w.text)}</p></div></article>`).join('')}</div>
   </div>
 </section>`;
 
 // ---------- HOME ----------
-const menuTabs = menu.sections.map((s, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(s.name)}</button>`).join('');
-const menuPanels = menu.sections.map((s, i) => `<div class="menu-panel" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}"${i ? ' hidden' : ''}>
-  <ul class="menu-list">${s.items.map((it) => `<li${it.image ? ` data-peek="${esc(it.image)}"` : ''}><div class="mi-top"><span class="mi-name">${esc(it.name)}</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">${it.price ? '£' + esc(it.price) : 'Ask us'}</span></div>${it.description ? `<p class="mi-desc">${esc(it.description)}</p>` : ''}</li>`).join('')}</ul>
-</div>`).join('');
 const galleryItems = gallery.photos.map((p, i) => `<li><button type="button" class="g-item" data-lb-open="${i}"><img src="${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy"></button></li>`).join('');
-const eventCards = events.types.map((t, i) => `<li class="reveal"><a class="ev-card" href="events.html#${esc(t.id)}"><img src="${esc(t.image)}" alt="" loading="lazy"><span class="ev-name">${esc(t.name)}</span>${arrow}</a></li>`).join('');
-const allergenChips = allergens.allergens.map((a) => `<li>${esc(a)}</li>`).join('');
-const marqueeWords = ['Arrosticini', 'Chitarra', 'Pallotte cace e ove', 'Montepulciano', 'Pecorino', 'Cerasuolo', 'Genziana', 'Pescara'];
-const marquee = (cls = '') => `<div class="marquee ${cls}" aria-hidden="true" data-marquee><div class="mq-track">${[0, 1].map(() => `<div class="mq-set">${marqueeWords.map((w, i) => `<span class="${i % 2 ? 'mq-it' : ''}">${w}</span><i class="mq-sep"></i>`).join('')}</div>`).join('')}</div></div>`;
-
 page({
-  file: 'index.html', current: 'index.html', intro: true,
-  description: `${site.intro} ${fullAddress}.`,
+  file: 'index.html', current: 'index.html',
+  description: site.heroIntro,
   data: restaurantLd + `<script type="application/json" id="gallery-data">${JSON.stringify(gallery.photos)}</script>`,
   body: `
-<section class="hero">
-  <div class="tri-head">
-    <h1 class="tri-title">${esc(site.tagline)}</h1>
-    <p>Cucina abruzzese between Clapham and Battersea</p>
+<section class="hero2">
+  <div class="hero2-media"><img src="images/wines-table.webp" alt="Abruzzese wines beside the wooden Maiella menu book" fetchpriority="high"></div>
+  <div class="hero2-inner">
+    <span class="brand-mark hero2-logo" aria-hidden="true"></span>
+    <h1 class="hero2-title">${esc(site.heroTitle)}</h1>
+    <p class="hero2-lead">${esc(site.heroIntro)}</p>
+    <div class="btn-row center-row">
+      <a class="btn btn-gold" href="menu.html">Discover the Menu</a>
+      <a class="btn btn-ghost" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a Table</a>
+    </div>
   </div>
-  <div class="tri">
-    <a class="tri-panel" href="story.html">
-      <img src="images/pasta-machine.webp" alt="" fetchpriority="high">
-      <span class="tri-copy"><span class="tri-h">Our story</span><span class="tri-p">A family kitchen from Abruzzo, with pasta made by hand every morning.</span><span class="btn btn-light">Discover our story ${arrow}</span></span>
-    </a>
-    <a class="tri-panel" href="#menu">
-      <img src="images/pappardelle-ragu.webp" alt="" fetchpriority="high">
-      <span class="tri-copy"><span class="tri-h">Menu</span><span class="tri-p">Antipasti, fresh pasta, pinsa and arrosticini from the grill.</span><span class="btn btn-light">Explore our menu ${arrow}</span></span>
-    </a>
-    <a class="tri-panel" href="shop.html">
-      <img src="images/arrosticini-hand.webp" alt="" fetchpriority="high">
-      <span class="tri-copy"><span class="tri-h">Online shop</span><span class="tri-p">Arrosticini delivered from ${shop.arrosticini.minimum} skewers, with a bottle of Abruzzese wine.</span><span class="btn btn-light">Order online ${arrow}</span></span>
-    </a>
-  </div>
-  <div class="hero-strip wrap">
-    <p><span class="dot" aria-hidden="true"></span><span data-open-now>Open today</span></p>
-    <p>${esc(fullAddress)}</p>
-    <p><a href="tel:${esc(site.phoneIntl)}">${esc(site.phone)}</a></p>
+  <a class="scroll-cue" href="#welcome" aria-label="Scroll down"><span></span></a>
+</section>
+
+<section class="welcome" id="welcome">
+  <div class="wrap welcome-grid">
+    <figure class="welcome-img reveal"><img src="images/pasta-machine.webp" alt="Spaghetti alla chitarra coming through the pasta machine" loading="lazy"></figure>
+    <div class="welcome-copy reveal">
+      <p class="eyebrow">Cucina abruzzese</p>
+      <h2 class="h2">Fresh pasta, every morning.</h2>
+      ${site.welcome.map((p) => `<p>${esc(p)}</p>`).join('')}
+      <a class="link-arrow" href="story.html">Our Story ${arrow}</a>
+    </div>
   </div>
 </section>
 
-<section class="story-sec" id="story">
-  ${ridge('ridge-top')}
-  <div class="wrap story-grid">
-    <div class="story-photos reveal">
-      <img class="sp-a" src="images/pasta-machine.webp" alt="Spaghetti alla chitarra coming through the pasta machine" loading="lazy">
-      <img class="sp-b" src="images/logo-wall.webp" alt="The Maiella Worth logo on the restaurant wall" loading="lazy">
+<section class="cinema" aria-labelledby="cinema-h">
+  <video class="cinema-video" src="video/business-lunch.mp4" poster="video/business-lunch-poster.jpg" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+  <div class="cinema-inner reveal">
+    <p class="eyebrow">Food &amp; Menu</p>
+    <h2 class="cinema-title" id="cinema-h">${esc(food.essence.title)}</h2>
+    <p class="cinema-quote">“${esc(food.essence.quote)}”</p>
+    <a class="btn btn-gold" href="menu.html">Explore the Food Menu ${arrow}</a>
+  </div>
+</section>
+
+${featuredBlock}
+${weeklyBlock}
+
+<section class="gallery-sec" aria-labelledby="gallery-h" data-hscroll>
+  <div class="hs-pin">
+    <div class="wrap gallery-head">
+      <div><p class="eyebrow">Gallery</p><h2 class="h2" id="gallery-h">At our table</h2></div>
+      <div class="g-ctrls"><button type="button" class="round" data-g-prev aria-label="Scroll photos left">${arrow}</button><button type="button" class="round" data-g-next aria-label="Scroll photos right">${arrow}</button></div>
     </div>
-    <div class="story-copy reveal">
-      <p class="eyebrow">Our story</p>
-      <h2 class="h2">A family kitchen from Abruzzo.</h2>
-      <p class="lead-sm">${esc(site.story.lead)}</p>
+    <ul class="gallery" data-gallery tabindex="0" aria-label="Photos, scroll sideways">${galleryItems}</ul>
+    <div class="wrap hs-foot" aria-hidden="true"><span class="hs-bar"><span data-hs-bar></span></span><a class="hs-hint" href="gallery.html">See the full gallery</a></div>
+  </div>
+</section>
+
+<section class="visit-sec">
+  <div class="wrap visit-grid">
+    <img class="visit-img" src="images/sign-night.webp" alt="The Maiella Worth sign lit at night" loading="lazy">
+    <div class="visit-copy reveal">
+      <p class="eyebrow">Visit us</p>
+      <h2 class="h2">Between Clapham and Battersea.</h2>
+      <p><a href="${mapsUrl}" target="_blank" rel="noopener">${icon.pin} ${esc(fullAddress)}</a></p>
+      <ul class="hours">${hoursList}</ul>
+      <p class="muted">Dine in or take away.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a Table</a><a class="btn btn-outline" href="tel:${esc(site.phoneIntl)}">${icon.phone} ${esc(site.phone)}</a></div>
+    </div>
+  </div>
+</section>`
+});
+
+// ---------- STORY ----------
+page({
+  file: 'story.html', current: 'story.html', title: 'Our Story', image: 'images/pasta-fresh.webp',
+  description: site.story.lead,
+  body: `${pageHead('Our Story', 'A family kitchen from Abruzzo.', esc(site.story.lead), 'images/pasta-fresh.webp')}
+<section class="prose-sec">
+  <div class="wrap prose-grid">
+    <div class="prose reveal">
       ${site.story.body.map((p) => `<p>${ph(p)}</p>`).join('')}
-      <p class="muted">${ph(site.story.family)}</p>
-      <a class="link-arrow" href="story.html">Read our story ${arrow}</a>
+      <h2 class="h3">The family</h2>
+      <p>${ph(site.story.family)}</p>
     </div>
+    <figure class="tall-fig reveal"><img src="images/pappardelle-dough.webp" alt="Pappardelle dough rolled on the board" loading="lazy"><figcaption>Pasta, made on-site every morning.</figcaption></figure>
   </div>
 </section>
-
 <section class="journey" data-scrub aria-labelledby="journey-h">
   <div class="journey-pin">
     <div class="journey-photos" aria-hidden="true">
@@ -252,18 +302,67 @@ page({
       <p class="journey-km"><strong data-km>1,475</strong><span>km, Adriatic to South London</span></p>
       <p><strong>London SW8</strong><span>51.47° N · 0.15° W</span></p>
     </div>
-    <p class="journey-cap">${ph(site.story.family.replace(/\s*\[[^\]]*\]/g, ''))} The recipes travelled with them.</p>
+    <p class="journey-cap">${ph(site.story.family.replace(/\s*\[[^\]]*\]/g, ''))}</p>
+  </div>
+</section>
+<section class="trio">
+  <figure><img src="images/chitarra-hand.webp" alt="Spaghetti alla chitarra in the hand" loading="lazy"><figcaption>Chitarra, cut on the wire</figcaption></figure>
+  <figure><img src="images/arrosticini-hand.webp" alt="Arrosticini off the grill" loading="lazy"><figcaption>Arrosticini, threaded by hand</figcaption></figure>
+  <figure><img src="images/pouring-red.webp" alt="Montepulciano poured at the table" loading="lazy"><figcaption>Wines of Abruzzo</figcaption></figure>
+</section>`
+});
+
+// ---------- FOOD & MENU ----------
+const menuTabs = menu.sections.map((s, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(s.name)}</button>`).join('');
+const menuPanels = menu.sections.map((s, i) => `<div class="menu-panel" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}"${i ? ' hidden' : ''}>
+  <ul class="menu-list">${s.items.map((it) => `<li${it.image ? ` data-peek="${esc(it.image)}"` : ''}><div class="mi-top"><span class="mi-name">${esc(it.name)}</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">${it.price ? '£' + esc(it.price) : 'Ask us'}</span></div>${it.description ? `<p class="mi-desc">${esc(it.description)}</p>` : ''}</li>`).join('')}</ul>
+</div>`).join('');
+const ev = food.events;
+page({
+  file: 'menu.html', current: 'menu.html', title: 'Food & Menu', image: 'video/business-lunch-poster.jpg',
+  description: food.philosophy.body[0],
+  body: `
+<section class="fhero">
+  <video class="fhero-video" src="video/business-lunch.mp4" poster="video/business-lunch-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="fhero-inner">
+    <p class="eyebrow">Food &amp; Menu</p>
+    <h1 class="fhero-title">${esc(food.essence.title)}</h1>
+    <p class="fhero-quote">“${esc(food.essence.quote)}”</p>
+    <p class="fhero-sign">${esc(food.essence.signature)}</p>
+  </div>
+  <a class="scroll-cue" href="#philosophy" aria-label="Scroll down"><span></span></a>
+</section>
+
+<section class="philo" id="philosophy">
+  <div class="wrap narrow center-text reveal">
+    ${ridge('ridge-gold')}
+    <h2 class="h2">${esc(food.philosophy.title)}</h2>
+    <p class="philo-lead">${esc(food.philosophy.lead)}</p>
+    ${food.philosophy.body.map((p) => `<p>${esc(p)}</p>`).join('')}
   </div>
 </section>
 
-<section class="menu-sec" id="menu">
+${food.sections.map((s, i) => `
+<section class="fsec${i % 2 ? ' flip' : ''}" id="${esc(s.id)}">
+  <div class="fsec-img"><img src="${esc(s.image)}" alt="" loading="lazy"></div>
+  <div class="fsec-copy reveal">
+    <span class="fsec-n">0${i + 1}</span>
+    <h2 class="h2">${esc(s.title)}</h2>
+    <p class="fsec-lead">${esc(s.lead)}</p>
+    ${s.body.map((p) => `<p>${esc(p)}</p>`).join('')}
+    ${s.tags ? `<p class="fsec-tags">${esc(s.tags)}</p>` : ''}
+    <div class="btn-row">${pdfButton(s.button, s.pdf, 'btn btn-gold')}${s.id === 'a-la-carte' ? `<a class="btn btn-ghost" href="#the-menu">Browse it here</a>` : ''}${s.id === 'business' ? `<a class="btn btn-ghost" href="events.html#enquire">Enquire</a>` : ''}</div>
+  </div>
+</section>`).join('')}
+
+<section class="menu-sec" id="the-menu">
   <div class="wrap menu-grid">
     <div class="menu-intro reveal">
-      <p class="eyebrow">Food menu</p>
-      <h2 class="h2">Pasta made every morning.</h2>
+      <p class="eyebrow">À la carte</p>
+      <h2 class="h2">${esc(menu.title)}</h2>
       <p>${esc(menu.note)}</p>
-      <a class="btn btn-dark" href="${esc(site.menuPdf)}" target="_blank" rel="noopener">${icon.pdf} À la carte menu (PDF)</a>
-      <img class="menu-photo" src="images/pappardelle-ragu.webp" alt="Pappardelle with twelve-hour lamb ragù" loading="lazy">
+      ${pdfButton('Download the PDF', site.menuPdf, 'btn btn-gold')}
+      <img class="menu-photo" src="images/gnocchi-truffle.webp" alt="Gnocchi alla boscaiola with fresh black truffle" loading="lazy">
     </div>
     <div class="menu-card reveal">
       <div class="tabs" role="tablist" aria-label="Menu sections">${menuTabs}</div>
@@ -272,116 +371,32 @@ page({
   </div>
 </section>
 
-<section class="feature band-terracotta">
-  <div class="feature-img"><img src="images/arrosticini-hand.webp" alt="A bunch of arrosticini fresh off the grill" loading="lazy"></div>
-  <div class="feature-copy reveal">
-    <p class="eyebrow light">The shop</p>
-    <h2 class="h2">Arrosticini, delivered.</h2>
-    <p>${esc(shop.arrosticini.description)} Order from ${shop.arrosticini.minimum} skewers in London or ${shop.arrosticini.minimumOutsideLondon} across Great Britain, and add a bottle of Abruzzese wine to the same box.</p>
-    <ul class="feature-facts">
-      <li><strong>${shop.arrosticini.minimum}</strong><span>minimum in London</span></li>
-      <li><strong>${shop.arrosticini.step}</strong><span>then in steps of</span></li>
-      <li><strong>${shop.arrosticini.minimumOutsideLondon}</strong><span>minimum outside London</span></li>
-    </ul>
-    <a class="btn btn-light" href="shop.html">Order online ${arrow}</a>
-  </div>
-</section>
-
-${marquee()}
-
-${videoBlock()}
-
-<section class="gallery-sec" aria-labelledby="gallery-h" data-hscroll>
-  <div class="hs-pin">
-    <div class="wrap gallery-head">
-      <div><p class="eyebrow">Gallery</p><h2 class="h2" id="gallery-h">At the table</h2></div>
-      <div class="g-ctrls"><button type="button" class="round" data-g-prev aria-label="Scroll photos left">${arrow}</button><button type="button" class="round" data-g-next aria-label="Scroll photos right">${arrow}</button></div>
-    </div>
-    <ul class="gallery" data-gallery tabindex="0" aria-label="Photos, scroll sideways">${galleryItems}</ul>
-    <div class="wrap hs-foot" aria-hidden="true"><span class="hs-bar"><span data-hs-bar></span></span><span class="hs-hint">Keep scrolling</span></div>
-  </div>
-</section>
-
-<section class="events-sec">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><p class="eyebrow">Events</p><h2 class="h2">Celebrate at Maiella.</h2></div>
-      <p>${esc(events.intro)}</p>
-    </div>
-    <ul class="ev-grid">${eventCards}</ul>
-    <div class="center"><a class="btn btn-dark" href="events.html">Plan your event ${arrow}</a></div>
-  </div>
-</section>
-
-<section class="voucher-sec band-olive">
-  <div class="wrap voucher-grid">
-    <div class="reveal">
-      <p class="eyebrow light">Gift vouchers</p>
-      <h2 class="h2">A dinner in Abruzzo, as a present.</h2>
-      <p>Choose a value, pay online and the voucher arrives by email with its own code, ready to give.</p>
-      <a class="btn btn-light" href="vouchers.html">Buy a gift voucher ${arrow}</a>
-    </div>
-    <div class="v-card reveal" aria-hidden="true">
-      <span class="brand-mark"></span>
-      <p class="v-label">Gift voucher</p>
-      <p class="v-value">£${shop.vouchers.values[2] ?? shop.vouchers.values[0]}</p>
-      <p class="v-code">MW-····-····</p>
-    </div>
+<section class="fsec fsec-events" id="private-events">
+  <div class="fsec-img"><img src="${esc(ev.image)}" alt="" loading="lazy"></div>
+  <div class="fsec-copy reveal">
+    <span class="fsec-n">04</span>
+    <h2 class="h2">${esc(ev.title)}</h2>
+    <p class="fsec-lead">${esc(ev.lead)}</p>
+    ${ev.body.map((p) => `<p>${esc(p)}</p>`).join('')}
+    <p class="eyebrow occ-h">${esc(ev.occasionsTitle)}</p>
+    <ul class="occ">${ev.occasions.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
+    <p class="fsec-tags">${esc(ev.tagline)}</p>
+    <p class="eyebrow">Explore Our Event Menus</p>
+    <div class="btn-row">${ev.menus.map((m) => pdfButton(m.name, m.pdf, 'btn btn-outline')).join('')}</div>
+    <div class="btn-row"><a class="btn btn-gold" href="events.html#enquire">Plan Your Event ${arrow}</a></div>
   </div>
 </section>
 
 <section class="allergen-sec" id="allergens">
   <div class="wrap allergen-grid">
     <div class="reveal">
-      <p class="eyebrow">Allergens</p>
+      <p class="eyebrow">Allergens &amp; dietary information</p>
       <h2 class="h2">Tell us before you order.</h2>
       <p>${ph(allergens.intro)}</p>
       <p class="muted">${ph(allergens.crossContact)}</p>
       <a class="link-arrow" href="allergens.html">Allergen information ${arrow}</a>
     </div>
     <ul class="chips reveal">${allergenChips}</ul>
-  </div>
-</section>
-
-<section class="visit-sec">
-  <div class="wrap visit-grid">
-    <img class="visit-img" src="images/sign-night.webp" alt="The Maiella Worth sign lit at night" loading="lazy">
-    <div class="visit-copy reveal">
-      <p class="eyebrow">Visit</p>
-      <h2 class="h2">Between Clapham and Battersea.</h2>
-      <p><a href="${mapsUrl}" target="_blank" rel="noopener">${icon.pin} ${esc(fullAddress)}</a></p>
-      <ul class="hours">${hoursList}</ul>
-      <div class="btn-row"><a class="btn btn-dark" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a table</a><a class="btn btn-outline" href="tel:${esc(site.phoneIntl)}">${icon.phone} ${esc(site.phone)}</a></div>
-    </div>
-  </div>
-</section>`
-});
-
-// ---------- STORY ----------
-page({
-  file: 'story.html', current: 'story.html', title: 'Our story', image: 'images/pasta-fresh.webp',
-  description: site.story.lead,
-  body: `${pageHead('Our story', 'A family kitchen from Abruzzo.', esc(site.story.lead), 'images/pasta-fresh.webp')}
-<section class="prose-sec">
-  <div class="wrap prose-grid">
-    <div class="prose reveal">
-      ${site.story.body.map((p) => `<p>${ph(p)}</p>`).join('')}
-      <h2 class="h3">The family</h2>
-      <p>${ph(site.story.family)}</p>
-    </div>
-    <figure class="tall-fig reveal"><img src="images/pappardelle-dough.webp" alt="Pappardelle dough rolled on the board" loading="lazy"><figcaption>The first sheets of the day.</figcaption></figure>
-  </div>
-</section>
-<section class="trio">
-  <figure><img src="images/chitarra-hand.webp" alt="Spaghetti alla chitarra in the hand" loading="lazy"><figcaption>Chitarra, cut on the wire</figcaption></figure>
-  <figure><img src="images/arrosticini-hand.webp" alt="Arrosticini off the grill" loading="lazy"><figcaption>Arrosticini, threaded by hand</figcaption></figure>
-  <figure><img src="images/pouring-red.webp" alt="Montepulciano poured at the table" loading="lazy"><figcaption>Montepulciano in the glass</figcaption></figure>
-</section>
-<section class="quote-sec band-dark">
-  <div class="wrap">
-    ${ridge('ridge-light')}
-    <p class="quote">The Maiella is the mountain that watches over Abruzzo. We cook the way its villages do.</p>
-    <a class="btn btn-light" href="${esc(site.menuPdf)}" target="_blank" rel="noopener">${icon.pdf} See the à la carte menu</a>
   </div>
 </section>`
 });
@@ -530,41 +545,49 @@ page({
 </section>`
 });
 
+
 // ---------- EVENTS ----------
-const eventBlocks = events.types.map((t, i) => `<article class="ev-block${i % 2 ? ' flip' : ''}" id="${esc(t.id)}">
-  <div class="ev-img reveal"><img src="${esc(t.image)}" alt="" loading="lazy"></div>
-  <div class="ev-copy reveal">
-
-    <h2 class="h2">${esc(t.name)}</h2>
-    <p>${ph(t.text)}</p>
-    <p class="ev-offer"><strong>What we offer</strong>${ph(t.offer)}</p>
-    <a class="btn btn-dark" href="#enquire" data-enquire="${esc(t.id)}">Enquire about ${esc(t.name.toLowerCase())} ${arrow}</a>
-  </div>
-</article>`).join('');
-const typeOptions = events.types.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
-
+const occImages = ['images/cheers.webp', 'images/friends-laughing.webp', 'images/table-set.webp', 'images/table-dishes.webp', 'images/four-guests.webp', 'images/two-guests.webp'];
+const occCards = ev.occasions.map((o, i) => `<li class="reveal"><a class="occ-card" href="#enquire" data-enquire="${esc(o)}"><img src="${occImages[i % occImages.length]}" alt="" loading="lazy"><span class="occ-name">${esc(o)}</span>${arrow}</a></li>`).join('');
+const biz = food.sections.find((s) => s.id === 'business');
 page({
-  file: 'events.html', current: 'events.html', title: 'Events and private dining', image: 'images/cheers.webp',
-  description: events.intro,
-  body: `${pageHead('Plan your event', 'Long tables and Abruzzese wine.', esc(events.intro), 'images/cheers.webp')}
-<section class="ev-index">
-  <div class="wrap"><ul class="ev-jump">${events.types.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.name)}</a></li>`).join('')}</ul>
-  <p class="muted center">${ph(events.offering)}</p></div>
+  file: 'events.html', current: 'events.html', title: 'Events & Private Dining', image: 'images/cheers.webp',
+  description: ev.body[0],
+  body: `${pageHead(esc(ev.title), esc(ev.lead), esc(ev.body[0]), 'images/cheers.webp')}
+${featuredBlock}
+<section class="events-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">${esc(ev.occasionsTitle)}</p><h2 class="h2">${esc(ev.tagline)}</h2></div>
+      <p>${esc(ev.body[1])}</p>
+    </div>
+    <ul class="occ-grid">${occCards}</ul>
+    <div class="center"><p class="eyebrow">Explore Our Event Menus</p><div class="btn-row center-row">${ev.menus.map((m) => pdfButton(m.name, m.pdf, 'btn btn-outline')).join('')}</div></div>
+  </div>
 </section>
-<section class="ev-blocks"><div class="wrap">${eventBlocks}</div></section>
-${videoBlock(false)}
+<section class="fsec" id="business">
+  <div class="fsec-img"><img src="${esc(biz.image)}" alt="" loading="lazy"></div>
+  <div class="fsec-copy reveal">
+    <h2 class="h2">${esc(biz.title)}</h2>
+    <p class="fsec-lead">${esc(biz.lead)}</p>
+    ${biz.body.map((p) => `<p>${esc(p)}</p>`).join('')}
+    <p class="fsec-tags">${esc(biz.tags)}</p>
+    <div class="btn-row">${pdfButton(biz.button, biz.pdf, 'btn btn-gold')}</div>
+  </div>
+</section>
+${weeklyBlock}
 <section class="enquire-sec" id="enquire">
   <div class="wrap form-grid">
     <div>
-      <p class="eyebrow">Enquiry</p>
-      <h2 class="h2">Tell us about your event.</h2>
-      <p>We reply by email or phone to plan the menu, the wines and the table with you. Prefer to talk? Call <a href="tel:${esc(site.phoneIntl)}">${esc(site.phone)}</a>.</p>
+      <p class="eyebrow">Plan Your Event</p>
+      <h2 class="h2">Tell us about your occasion.</h2>
+      <p>Write to us and we will plan the menu, the wines and the table with you. Prefer to talk? Call <a href="tel:${esc(site.phoneIntl)}">${esc(site.phone)}</a> or <a href="${waUrl}" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
       <img class="form-img" src="images/table-set.webp" alt="A table laid for a private dinner" loading="lazy">
     </div>
     <form class="form" name="event-enquiry" method="POST" data-netlify="true" netlify-honeypot="company" data-form>
       <input type="hidden" name="form-name" value="event-enquiry">
       <p class="hp"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></p>
-      <label>Type of event<select name="event-type" required data-event-select><option value="">Choose…</option>${typeOptions}</select></label>
+      <label>Type of event<select name="event-type" required data-event-select><option value="">Choose…</option>${ev.occasions.concat(['Business lunch / private meeting', "New Year's Eve"]).map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></label>
       <div class="row2">
         <label>Date<input type="date" name="date" required></label>
         <label>Number of guests<input type="number" name="guests" min="2" max="200" inputmode="numeric" required></label>
@@ -575,7 +598,62 @@ ${videoBlock(false)}
         <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
       </div>
       <label>Anything we should know <span class="opt">optional</span><textarea name="message" rows="4" placeholder="Time, budget per person, dietary requirements, a cake…"></textarea></label>
-      <button class="btn btn-dark wide" type="submit">Send enquiry</button>
+      <button class="btn btn-gold wide" type="submit">Send enquiry</button>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    </form>
+  </div>
+</section>`
+});
+
+// ---------- GALLERY ----------
+const morePhotos = [
+  ['images/shopfront-night.webp', 'Maiella Worth at night on Wandsworth Road'], ['images/logo-lit.webp', 'The Maiella Worth logo lit up inside the restaurant'],
+  ['images/table-set.webp', 'A table laid for dinner'], ['images/table-glasses.webp', 'Arrosticini in the terracotta pot with red wine'],
+  ['images/friends-table.webp', 'Friends around a table at Maiella'], ['images/salumi.webp', 'Abruzzese cured meats'],
+  ['images/wines-table.webp', 'Abruzzese wines lined up on the table'], ['images/cheese.webp', 'Abruzzese cheeses'],
+  ['images/guests-cheers.webp', 'Guests raising a toast'], ['images/owner-guest.webp', 'Welcoming a guest'],
+  ['images/plate-top.webp', 'A plate from the kitchen'], ['images/two-tasting.webp', 'Two guests tasting wine'],
+  ['images/menu-book.webp', 'The wooden menu book'], ['images/pallotte.webp', 'Pallotte cace e ove'],
+  ['images/antipasto-maiella.webp', 'Antipasto Maiella'], ['images/focaccia.webp', 'Focaccia from the kitchen']
+].map(([image, alt]) => ({ image, alt }));
+const allPhotos = gallery.photos.concat(morePhotos.filter((m) => !gallery.photos.some((g) => g.image === m.image)));
+page({
+  file: 'gallery.html', current: 'gallery.html', title: 'Gallery', image: 'images/cheers.webp',
+  description: 'Photographs from Maiella Worth: the kitchen, the dining room, the wines of Abruzzo and our guests.',
+  data: `<script type="application/json" id="gallery-data">${JSON.stringify(allPhotos)}</script>`,
+  body: `${pageHead('Gallery', 'At our table.', 'The kitchen, the dining room, the wines of Abruzzo and the people who sit with us.', '')}
+<section class="mason-sec">
+  <div class="wrap"><ul class="mason">${allPhotos.map((p, i) => `<li class="reveal"><button type="button" class="g-item" data-lb-open="${i}"><img src="${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy"></button></li>`).join('')}</ul></div>
+</section>
+<section class="cinema small" aria-label="Business lunch film">
+  <video class="cinema-video" src="video/business-lunch.mp4" poster="video/business-lunch-poster.jpg" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+  <div class="cinema-inner reveal"><h2 class="cinema-title">Follow us on Instagram</h2><a class="btn btn-gold" href="${esc(site.instagram)}" target="_blank" rel="noopener">${icon.ig} @maiellaworth</a></div>
+</section>`
+});
+
+// ---------- CONTACT ----------
+page({
+  file: 'contact.html', current: 'contact.html', title: 'Contact', image: 'images/shopfront-day.webp',
+  description: `${fullAddress}. ${site.phone}. Opening hours and contact details.`,
+  data: restaurantLd,
+  body: `${pageHead('Contact', 'Get in touch.', `${esc(fullAddress)}, between Clapham and Battersea.`, 'images/shopfront-day.webp')}
+<section class="contact-sec">
+  <div class="wrap contact-grid">
+    <div class="contact-cards">
+      <div class="c-card"><h2 class="h4">Address</h2><p><a href="${mapsUrl}" target="_blank" rel="noopener">${icon.pin} ${esc(site.address)}, ${esc(site.postcode)}</a></p><p class="muted">Open in Google Maps for directions.</p></div>
+      <div class="c-card"><h2 class="h4">Opening hours</h2><ul class="hours">${hoursList}</ul><p class="muted">Dine in or take away.</p></div>
+      <div class="c-card"><h2 class="h4">Talk to us</h2><p><a href="tel:${esc(site.phoneIntl)}">${icon.phone} ${esc(site.phone)}</a></p><p><a href="${waUrl}" target="_blank" rel="noopener">${icon.wa} WhatsApp</a></p><p><a href="mailto:${esc(site.email)}">${icon.mail} ${esc(site.email)}</a></p><p><a href="${esc(site.instagram)}" target="_blank" rel="noopener">${icon.ig} Instagram</a> · <a href="${esc(site.facebook)}" target="_blank" rel="noopener">Facebook</a></p></div>
+      <div class="c-card dark"><h2 class="h4">Book a table</h2><p>Reserve on OpenTable.</p><a class="btn btn-gold" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a Table ${arrow}</a></div>
+    </div>
+    <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" data-form>
+      <h2 class="h3">Send a message</h2>
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Subject<input name="subject"></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn-gold wide" type="submit">Submit</button>
       <p class="form-status" role="status" aria-live="polite" data-form-status></p>
     </form>
   </div>
@@ -613,34 +691,6 @@ page({
       </ol>
       <p class="muted small">${ph(shop.vouchers.terms)}</p>
     </div>
-  </div>
-</section>`
-});
-
-// ---------- CONTACT ----------
-page({
-  file: 'contact.html', current: 'contact.html', title: 'Contact', image: 'images/shopfront-day.webp',
-  description: `${fullAddress}. ${site.phone}. Opening hours and contact details.`,
-  data: restaurantLd,
-  body: `${pageHead('Contact', 'Come and eat.', `${esc(fullAddress)}, between Clapham and Battersea.`, 'images/shopfront-day.webp')}
-<section class="contact-sec">
-  <div class="wrap contact-grid">
-    <div class="contact-cards">
-      <div class="c-card"><h2 class="h4">Address</h2><p><a href="${mapsUrl}" target="_blank" rel="noopener">${icon.pin} ${esc(site.address)}, ${esc(site.postcode)}</a></p><p class="muted">Open in Google Maps for directions.</p></div>
-      <div class="c-card"><h2 class="h4">Opening hours</h2><ul class="hours">${hoursList}</ul></div>
-      <div class="c-card"><h2 class="h4">Talk to us</h2><p><a href="tel:${esc(site.phoneIntl)}">${icon.phone} ${esc(site.phone)}</a></p><p><a href="mailto:${esc(site.email)}">${icon.mail} ${esc(site.email)}</a></p><p><a href="${esc(site.instagram)}" target="_blank" rel="noopener">${icon.ig} Instagram</a></p></div>
-      <div class="c-card dark"><h2 class="h4">Book a table</h2><p>Dine in or take away.</p><a class="btn btn-light" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a table ${arrow}</a></div>
-    </div>
-    <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" data-form>
-      <h2 class="h3">Send a message</h2>
-      <input type="hidden" name="form-name" value="contact">
-      <p class="hp"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></p>
-      <label>Full name<input name="name" autocomplete="name" required></label>
-      <label>Email<input type="email" name="email" autocomplete="email" required></label>
-      <label>Message<textarea name="message" rows="5" required></textarea></label>
-      <button class="btn btn-dark wide" type="submit">Send message</button>
-      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
-    </form>
   </div>
 </section>`
 });

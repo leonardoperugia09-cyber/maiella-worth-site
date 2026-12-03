@@ -1,0 +1,144 @@
+{
+  "essence": {
+    "title": "The Essence of Italian Dining",
+    "quote": "Authentic flavours, genuine hospitality and the timeless pleasure of sharing good food. May every moment at our table become a cherished memory.",
+    "signature": "The Maiella Team"
+  },
+  "philosophy": {
+    "title": "Our Culinary Philosophy",
+    "lead": "Rooted in tradition, guided by passion.",
+    "body": [
+      "Our cuisine celebrates the rich gastronomic heritage of Abruzzo and Italy, honouring authentic recipes, fresh, carefully selected ingredients and the art of traditional cooking.",
+      "We believe in the beauty of simplicity, the importance of quality and the timeless pleasure of gathering around the table. Every dish tells a story of our roots, crafted with care and dedication to create a memorable dining experience."
+    ]
+  },
+  "sections": [
+    {
+      "id": "a-la-carte",
+      "title": "À la Carte Menu",
+      "lead": "Discover our traditional dishes and signature specialities.",
+      "body": [],
+      "tags": "",
+      "button": "View the À la Carte Menu",
+      "pdf": "menu/a-la-carte.pdf",
+      "image": "images/pappardelle-ragu.webp"
+    },
+    {
+      "id": "offers",
+      "title": "Our Exclusive Offers",
+      "lead": "Four evenings, four distinctive Italian experiences.",
+      "body": [
+        "Discover our signature weekly offers, celebrating authentic Italian flavours, fresh ingredients and the pleasure of gathering around the table."
+      ],
+      "tags": "",
+      "button": "Explore Our Offers",
+      "pdf": "",
+      "image": "images/table-aperitivo.webp"
+    },
+    {
+      "id": "business",
+      "title": "Business Dining & Private Meetings",
+      "lead": "Where business meets authentic Italian hospitality.",
+      "body": [
+        "From refined business lunches to exclusive private meetings, discover a welcoming and intimate setting designed for professional gatherings, meaningful conversations and exceptional dining.",
+        "Enjoy traditional Italian cuisine, fresh ingredients and personalised service in an atmosphere that combines comfort, elegance and discretion."
+      ],
+      "tags": "Business Lunch · Private Meeting Room · Corporate Dining",
+      "button": "Discover Our Business Experiences",
+      "pdf": "",
+      "image": "images/four-guests.webp"
+    }
+  ],
+  "events": {
+    "title": "Private Events & Celebrations",
+    "lead": "Every occasion deserves something special.",
+    "body": [
+      "Celebrate life's most meaningful moments with authentic Italian cuisine, genuine Abruzzese hospitality and thoughtfully curated dining experiences.",
+      "From intimate private dinners to memorable celebrations and corporate gatherings, we bring people together through exceptional food, fine wine and the pleasure of sharing a table."
+    ],
+    "occasionsTitle": "Occasions We Celebrate",
+    "occasions": [
+      "Birthday Celebrations",
+      "Graduation Parties",
+      "Private Dinners",
+      "Family Celebrations",
+      "Corporate Events",
+      "Other Special Occasions"
+    ],
+    "tagline": "Your occasion. Our passion. Lasting memories.",
+    "menus": [
+      {
+        "name": "Event Menu 1",
+        "pdf": ""
+      },
+      {
+        "name": "Event Menu 2",
+        "pdf": ""
+      },
+      {
+        "name": "Event Menu 3",
+        "pdf": ""
+      }
+    ],
+    "image": "images/cheers.webp"
+  },
+  "featured": {
+    "title": "New Year's Eve",
+    "date": "Thursday / 31 December 2026",
+    "subtitle": "An Italian celebration in London",
+    "options": [
+      {
+        "name": "Early Dinner",
+        "time": "17:00 – 20:00",
+        "price": "£80"
+      },
+      {
+        "name": "Gala Dinner & Countdown",
+        "time": "20:30 – till late",
+        "price": "£110"
+      }
+    ],
+    "extras": "Live singer / DJ set / Midnight celebration",
+    "note": "Booking required",
+    "pdf": "menu/new-years-eve-2026.pdf",
+    "menu": [
+      {
+        "course": "Welcome",
+        "dishes": [
+          "Chef’s Pecorino & Truffle Honey Tartlet, with a welcome glass of Prosecco"
+        ]
+      },
+      {
+        "course": "Five starters to share",
+        "dishes": [
+          "Vitello Tonnato all’Abruzzese",
+          "Baccalà Mantecato",
+          "Pallotte Cace e Ove",
+          "Polenta, Lamb Ragù & Pecorino",
+          "Roasted Pumpkin & Stracciatella"
+        ]
+      },
+      {
+        "course": "Choose one main course",
+        "dishes": [
+          "Pappardelle al Ragù d’Anatra",
+          "Agnolotti all’Astice e la Sua Bisque",
+          "Arrosticini d’Abruzzo"
+        ]
+      },
+      {
+        "course": "Pre-dessert & dessert",
+        "dishes": [
+          "Sgroppino al Limone e Basilico",
+          "Seadas ai Frutti Rossi"
+        ]
+      },
+      {
+        "course": "Exclusive to the late seating",
+        "dishes": [
+          "Midnight Champagne, Cotechino & Lentils, followed by live singer and DJ set"
+        ]
+      }
+    ]
+  }
+}

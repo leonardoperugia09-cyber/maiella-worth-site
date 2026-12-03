@@ -4,25 +4,28 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const lockScroll = (on) => { document.body.style.overflow = on ? 'hidden' : ''; document.dispatchEvent(new CustomEvent('scroll-lock', { detail: on })); };
 
-// Nav: transparent over a photo header, solid elsewhere and after scrolling.
+// Fixed side navigation: on small screens it becomes a top bar with a sliding menu.
 const nav = $('[data-nav]');
-const hasHero = !!$('.hero, .page-head.has-img');
-const setSolid = () => nav.classList.toggle('solid', !hasHero || scrollY > 40 || nav.classList.contains('menu-open'));
-setSolid(); addEventListener('scroll', setSolid, { passive: true });
+const burger = $('[data-burger]'), sideNav = $('#side-nav');
+const setMenu = (open) => {
+  burger.setAttribute('aria-expanded', open); sideNav.classList.toggle('open', open);
+  nav.classList.toggle('menu-open', open); lockScroll(open);
+};
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('menu-open')) { setMenu(false); burger.focus(); } });
+const setScrolled = () => document.documentElement.classList.toggle('scrolled', scrollY > 40);
+setScrolled(); addEventListener('scroll', setScrolled, { passive: true });
 
-const burger = $('[data-burger]'), main = $('#nav-main');
-burger.addEventListener('click', () => {
-  const open = burger.getAttribute('aria-expanded') !== 'true';
-  burger.setAttribute('aria-expanded', open); main.classList.toggle('open', open);
-  nav.classList.toggle('menu-open', open); lockScroll(open); setSolid();
-});
-$$('[data-dropdown]').forEach((b) => {
-  const li = b.parentElement;
-  const set = (o) => { b.setAttribute('aria-expanded', o); li.classList.toggle('open', o); };
-  b.addEventListener('click', (e) => { e.stopPropagation(); set(b.getAttribute('aria-expanded') !== 'true'); });
-  document.addEventListener('click', (e) => { if (!li.contains(e.target)) set(false); });
-  li.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); b.focus(); } });
-});
+// Opening animation: mark it done once it has played (or was skipped).
+if (document.documentElement.classList.contains('intro-run')) setTimeout(() => document.documentElement.classList.add('intro-done'), 2600);
+
+// Background videos play only while on screen (saves data and battery).
+const vio = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target;
+  if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+}), { threshold: 0.15 });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) $$('video[data-autoplay], .fhero-video').forEach((v) => vio.observe(v));
+else $$('.fhero-video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
 
 // Basket count in the header.
 const paintCount = () => {
@@ -63,6 +66,8 @@ const gal = $('[data-gallery]');
 if (gal) {
   const by = (dir) => gal.scrollBy({ left: dir * gal.clientWidth * 0.7, behavior: 'smooth' });
   $('[data-g-prev]').onclick = () => by(-1); $('[data-g-next]').onclick = () => by(1);
+}
+if ($('#gallery-data')) {
   const photos = JSON.parse($('#gallery-data').textContent);
   const lb = $('[data-lightbox]'), img = $('[data-lb-img]'), cap = $('[data-lb-cap]');
   let idx = 0, opener = null;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
-
+<script>try{if(!sessionStorage.getItem("mw-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-run");sessionStorage.setItem("mw-intro","1")}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms and conditions · Maiella Worth</title>
 <meta name="description" content="Terms for online orders, delivery and gift vouchers at Maiella Worth.">
@@ -11,29 +11,38 @@
 <meta property="og:title" content="Terms and conditions · Maiella Worth">
 <meta property="og:description" content="Terms for online orders, delivery and gift vouchers at Maiella Worth.">
 <meta property="og:image" content="images/shopfront-night.webp">
-<meta name="theme-color" content="#2a1b12">
+<meta name="theme-color" content="#0c0b0a">
 <link rel="icon" href="images/logo-mask.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/theme.css">
 
 <script type="module" src="js/app.mjs"></script>
 </head>
 <body>
-
+<div class="intro" aria-hidden="true"><div class="intro-inner"><span class="brand-mark intro-mark"></span><p class="intro-word">Maiella Worth</p><span class="intro-line"></span><p class="intro-sub">Cucina Abruzzese · London</p></div><button type="button" class="intro-skip" onclick="document.documentElement.classList.add('intro-done','intro-skipped')">Skip</button></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" data-nav>
-  <a class="brand" href="index.html" aria-label="Maiella Worth, home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Maiella Worth</span></a>
-  <nav class="nav-main" id="nav-main" aria-label="Main"><ul><li><a class="nav-link" href="index.html">Home</a></li><li><a class="nav-link" href="story.html">Our story</a></li><li class="has-menu"><button type="button" class="nav-link" aria-expanded="false" aria-controls="food-menu" data-dropdown>Food menu <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <ul class="dropdown" id="food-menu"><li><a href="menu/a-la-carte.pdf" target="_blank" rel="noopener">À la carte <span class="dd-note">PDF, opens in a new tab</span></a></li></ul></li><li><a class="nav-link" href="shop.html">Shop</a></li><li><a class="nav-link" href="events.html">Events</a></li><li><a class="nav-link" href="vouchers.html">Gift vouchers</a></li><li><a class="nav-link" href="contact.html">Contact</a></li></ul></nav>
-  <div class="nav-actions">
-    <a class="cart-link" href="cart.html" aria-label="Basket, 0 items" data-cart-link><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" data-cart-count>0</span></a>
-    <a class="btn btn-order" href="shop.html">Order online</a>
-    <button type="button" class="burger" aria-expanded="false" aria-controls="nav-main" data-burger><span></span><span></span><span class="sr">Menu</span></button>
-  </div>
-</header>
+<aside class="side" data-nav>
+  <a class="side-brand" href="index.html" aria-label="Maiella Worth, home"><span class="brand-mark" aria-hidden="true"></span><span class="side-name">Maiella Worth</span></a>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="side-nav" data-burger><span></span><span></span><span class="sr">Menu</span></button>
+  <nav class="side-nav" id="side-nav" aria-label="Main">
+    <ul><li><a class="side-link" href="index.html"><span class="side-n">01</span>Home</a></li><li><a class="side-link" href="story.html"><span class="side-n">02</span>Our Story</a></li><li><a class="side-link" href="menu.html"><span class="side-n">03</span>Food & Menu</a></li><li><a class="side-link" href="events.html"><span class="side-n">04</span>Events</a></li><li><a class="side-link" href="gallery.html"><span class="side-n">05</span>Gallery</a></li><li><a class="side-link" href="shop.html"><span class="side-n">06</span>Shop</a></li><li><a class="side-link" href="vouchers.html"><span class="side-n">07</span>Gift Vouchers</a></li><li><a class="side-link" href="contact.html"><span class="side-n">08</span>Contact</a></li></ul>
+    <div class="side-foot">
+      <a class="btn btn-gold wide" href="https://www.opentable.co.uk/r/maiella-worth-reservations-london?restref=283605&amp;lang=en-GB&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener">Book a Table</a>
+      <a class="side-cart" href="cart.html" data-cart-link aria-label="Basket, 0 items"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg> Basket <span class="cart-count" data-cart-count></span></a>
+      <p class="side-addr">789 Wandsworth Road, London<br>SW8 3JQ</p>
+    </div>
+  </nav>
+</aside>
+<div class="topbar">
+  <a class="soc" href="https://www.instagram.com/maiellaworth/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+  <a class="soc" href="https://www.facebook.com/profile.php?id=61581222896477" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+  <a class="btn btn-touch" href="mailto:maiellaworth2021@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span>Get in Touch</span></a>
+</div>
+<a class="chat" href="https://wa.me/447450444330" target="_blank" rel="noopener" aria-label="Let's Chat on WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9 9.5c.4 2 2.5 4.1 4.5 4.5l1.2-1.1 1.8.8-.4 1.6c-3.4.5-7.4-3.5-6.9-6.9l1.6-.4.8 1.8L9 9.5z"/></svg><span>Let's Chat</span></a>
 <main id="main">
 
 <section class="page-head">
@@ -61,28 +70,27 @@
 <h2 class="h3" id="vouchers">Gift vouchers</h2>
 <p>Redeemable at Maiella Worth, 789 Wandsworth Road, London, against food and drink. Valid for 12 months from purchase. Single use. Not exchangeable for cash. <mark class="ph" title="Placeholder for the owner">TO CONFIRM BY OWNER</mark></p>
 </div></section>
-</main>
 <footer class="footer">
-  <svg class="ridge ridge-footer" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 L90 48 L160 52 L250 30 L310 38 L400 16 L455 26 L520 6 L585 20 L640 14 L720 32 L790 24 L860 40 L950 30 L1040 46 L1120 40 L1200 50"/></svg>
   <div class="wrap footer-grid">
     <div class="f-brand">
       <span class="brand-mark big" aria-hidden="true"></span>
-      <p class="f-tag">Abruzzo’s kitchen, on Wandsworth Road.</p>
-      <a class="btn btn-light" href="https://www.maiellaworth.com/" target="_blank" rel="noopener">Book a table <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p class="f-tag">Welcome to Maiella Worth</p>
+      <a class="btn btn-light" href="https://www.opentable.co.uk/r/maiella-worth-reservations-london?restref=283605&amp;lang=en-GB&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener">Book a Table <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
     <div>
       <h2 class="f-h">Find us</h2>
       <p><a href="https://www.google.com/maps/search/?api=1&query=Maiella%20Worth%20789%20Wandsworth%20Road%2C%20London%20SW8%203JQ" target="_blank" rel="noopener">789 Wandsworth Road, London<br>SW8 3JQ</a></p>
       <p><a href="tel:+442036854559">020 3685 4559</a><br><a href="mailto:maiellaworth2021@gmail.com">maiellaworth2021@gmail.com</a></p>
-      <p class="f-social"><a href="https://www.instagram.com/maiellaworth/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg> Instagram</a></p>
+      <p class="f-social"><a href="https://www.instagram.com/maiellaworth/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg> Instagram</a> <a href="https://www.facebook.com/profile.php?id=61581222896477" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg> Facebook</a></p>
     </div>
     <div>
       <h2 class="f-h">Opening hours</h2>
-      <ul class="f-hours"><li><span>Monday – Thursday</span><span>17:00 – 22:00</span></li><li><span>Friday – Saturday</span><span>11:00 – 23:00</span></li><li><span>Sunday</span><span>11:00 – 21:00</span></li></ul>
+      <ul class="f-hours"><li><span>Monday – Thursday</span><span>5pm – 10pm</span></li><li><span>Friday – Saturday</span><span>11am – 11pm</span></li><li><span>Sunday</span><span>11am – 9pm</span></li></ul>
+      <p class="f-small">Dine in or take away.</p>
     </div>
     <div>
-      <h2 class="f-h">Delivery</h2>
-      <p>Arrosticini from 100 pieces in London and 500 elsewhere in Great Britain, in steps of 50. Add a bottle of wine to any arrosticini order, or buy wine on its own from 6 bottles.</p>
+      <h2 class="f-h">Online shop</h2>
+      <p>Arrosticini from 100 pieces in London and 500 elsewhere in Great Britain, with Abruzzese wine.</p>
       <p class="f-small"><mark class="ph" title="Placeholder for the owner">TO CONFIRM BY OWNER: delivery fees, delivery days and lead time. The fees shown are placeholders.</mark></p>
     </div>
   </div>
@@ -102,5 +110,6 @@
   <figure><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
   <button type="button" class="lb-next" data-lb-next aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
 </div>
+</main>
 </body>
 </html>
