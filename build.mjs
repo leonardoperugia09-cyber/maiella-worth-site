@@ -33,7 +33,7 @@ const icon = {
 
 const NAV = [
   ['index.html', 'Home'], ['story.html', 'Our Story'], ['menu.html', 'Food & Menu'], ['events.html', 'Events'],
-  ['gallery.html', 'Gallery'], ['shop.html', 'Shop'], ['vouchers.html', 'Gift Vouchers'], ['contact.html', 'Contact']
+  ['gallery.html', 'Gallery'], ['shop.html', 'Shop'], ['vouchers.html', 'Gift Vouchers']
 ];
 
 // A PDF button: opens the PDF in a new tab, or shows a marked placeholder until the owner sends it.
@@ -101,6 +101,7 @@ function footer() {
       <li><a href="privacy.html">Privacy</a></li>
       <li><a href="terms.html">Terms</a></li>
       <li><a href="vouchers.html">Gift vouchers</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </div>
 </footer>
@@ -566,6 +567,7 @@ ${weeklyBlock}
 
 // ---------- GALLERY ----------
 const morePhotos = [
+  ['images/pallotte-sauce.webp', 'Pallotte cace e ove in tomato sauce'],
   ['images/shopfront-night.webp', 'Maiella Worth at night on Wandsworth Road'], ['images/logo-lit.webp', 'The Maiella Worth logo lit up inside the restaurant'],
   ['images/table-set.webp', 'A table laid for dinner'], ['images/table-glasses.webp', 'Arrosticini in the terracotta pot with red wine'],
   ['images/friends-table.webp', 'Friends around a table at Maiella'], ['images/salumi.webp', 'Abruzzese cured meats'],
