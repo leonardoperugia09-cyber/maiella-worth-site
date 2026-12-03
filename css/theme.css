@@ -421,3 +421,16 @@ body::after{mix-blend-mode:overlay;opacity:.05}
   .hero-static .hero2-media img:first-child{opacity:1}
   .giant-word{animation:none}
 }
+
+/* ---------- Book a Table, always on screen at the left ---------- */
+.side-foot .btn-gold{box-shadow:0 14px 30px -16px rgba(200,165,107,.7)}
+.book-fab{display:none}
+@media (max-width:1023px){
+  .book-fab{display:inline-flex;position:fixed;left:14px;bottom:14px;z-index:55;min-height:46px;padding:0 20px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+  .menu-open ~ .book-fab{display:none}
+  .is-home .hero2-foot{padding-left:178px}
+}
+@media (max-width:560px){
+  .is-home .hero2-foot{padding:12px 70px 76px 20px}
+  .hero-static .hero2-inner{padding-bottom:150px}
+}

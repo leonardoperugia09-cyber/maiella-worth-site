@@ -53,6 +53,7 @@ function header(current) {
   <nav class="side-nav" id="side-nav" aria-label="Main">
     <ul>${items}</ul>
     <div class="side-foot">
+      <a class="btn btn-gold wide" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a Table</a>
       <a class="side-cart" href="cart.html" data-cart-link aria-label="Basket, 0 items">${icon.bag} Basket <span class="cart-count" data-cart-count></span></a>
       <p class="side-addr">${esc(site.address)}<br>${esc(site.postcode)}</p>
     </div>
@@ -63,6 +64,7 @@ function header(current) {
   <a class="soc" href="${esc(site.facebook)}" target="_blank" rel="noopener" aria-label="Facebook">${icon.fb}</a>
   ${home ? `<a class="btn btn-touch" href="mailto:${esc(site.email)}">${icon.mail}<span>Get in Touch</span></a>` : ''}
 </div>
+<a class="book-fab btn btn-gold" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener">Book a Table</a>
 ${home ? `<a class="chat" href="${waUrl}" target="_blank" rel="noopener" aria-label="Let's Chat on WhatsApp">${icon.wa}<span>Let's Chat</span></a>` : ''}`;
 }
 
