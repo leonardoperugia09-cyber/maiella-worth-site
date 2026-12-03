@@ -322,11 +322,12 @@ const accItems = [
     <div class="btn-row"><a class="btn btn-outline" href="allergens.html">Allergen information ${arrow}</a></div>`]
 ].map(([id, words, image, inner], i) => accItem(id, words, image, inner, i)).join('');
 page({
-  file: 'menu.html', current: 'menu.html', title: 'Food & Menu', image: 'video/business-lunch-poster.jpg',
+  file: 'menu.html', current: 'menu.html', title: 'Food & Menu', image: 'video/food-hero-wide.jpg',
   description: food.philosophy.body[0],
   body: `
 <section class="fhero">
-  <video class="fhero-video" src="video/business-lunch.mp4" poster="video/business-lunch-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <video class="fhero-video fhero-wide" src="video/food-hero-wide.mp4" poster="video/food-hero-wide.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video class="fhero-video fhero-tall" src="video/food-hero-tall.mp4" poster="video/food-hero-tall.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="fhero-inner">
     <p class="fhero-tag"><span>[</span>Food<span>]</span> <em>il gusto</em></p>
     <h1 class="fhero-title">${esc(food.essence.title)}</h1>
@@ -587,7 +588,7 @@ page({
   <div class="wrap"><ul class="mason">${allPhotos.map((p, i) => `<li class="reveal"><button type="button" class="g-item" data-lb-open="${i}"><img src="${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy"></button></li>`).join('')}</ul></div>
 </section>
 <section class="cinema small" aria-label="Business lunch film">
-  <video class="cinema-video" src="video/business-lunch.mp4" poster="video/business-lunch-poster.jpg" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+  <video class="cinema-video" src="video/food-hero-wide.mp4" poster="video/food-hero-wide.jpg" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
   <div class="cinema-inner reveal"><h2 class="cinema-title">Follow us on Instagram</h2><a class="btn btn-gold" href="${esc(site.instagram)}" target="_blank" rel="noopener">${icon.ig} @maiellaworth</a></div>
 </section>`
 });

@@ -434,3 +434,7 @@ body::after{mix-blend-mode:overlay;opacity:.05}
   .is-home .hero2-foot{padding:12px 70px 76px 20px}
   .hero-static .hero2-inner{padding-bottom:150px}
 }
+
+/* Food hero: landscape clip on wide screens, portrait clip on phones */
+.fhero-tall{display:none}
+@media (max-aspect-ratio:4/5){ .fhero-wide{display:none} .fhero-tall{display:block} }
