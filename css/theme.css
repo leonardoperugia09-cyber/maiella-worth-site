@@ -317,12 +317,6 @@ body::after{mix-blend-mode:overlay;opacity:.05}
   .btn-touch{background:transparent}
 }
 
-/* ---------- Book a Table in the side menu ---------- */
-.side-book{color:var(--gold)}
-.side-book .side-n{color:var(--gold)}
-.side-book:hover{color:var(--beige)}
-.side-ext{font:400 15px var(--sans);transition:transform .4s var(--ease)}
-.side-book:hover .side-ext{transform:translate(3px,-3px)}
 
 /* ---------- Home: one static screen ---------- */
 @media (min-height:540px){
@@ -334,14 +328,16 @@ body::after{mix-blend-mode:overlay;opacity:.05}
 .hero-static .hero2-title{font-size:clamp(40px,min(6.4vw,10vh),104px)}
 .hero2-eyebrow{animation:intro-up 1.3s .3s cubic-bezier(.16,1,.3,1) both}
 .intro-run .hero2-eyebrow{animation-delay:2.3s}
-/* slow crossfade between four photos */
-.hero-static .hero2-media img{position:absolute;inset:0;opacity:0;animation:slide 32s linear infinite}
+/* slow crossfade between six photos */
+.hero-static .hero2-media img{position:absolute;inset:0;opacity:0;animation:slide 48s linear infinite}
 .hero-static .hero2-media img:nth-child(2){animation-delay:8s}
 .hero-static .hero2-media img:nth-child(3){animation-delay:16s}
 .hero-static .hero2-media img:nth-child(4){animation-delay:24s}
+.hero-static .hero2-media img:nth-child(5){animation-delay:32s}
+.hero-static .hero2-media img:nth-child(6){animation-delay:40s}
 .hero-static .hero2-media img:first-child{animation-name:slide-first}
-@keyframes slide{0%{opacity:0;transform:scale(1.12)}5%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1.02)}100%{opacity:0}}
-@keyframes slide-first{0%{opacity:1;transform:scale(1.12)}25%{opacity:1}31%{opacity:0;transform:scale(1.02)}95%{opacity:0;transform:scale(1.12)}100%{opacity:1;transform:scale(1.12)}}
+@keyframes slide{0%{opacity:0;transform:scale(1.12)}3.5%{opacity:1}16.7%{opacity:1}20.8%{opacity:0;transform:scale(1.02)}100%{opacity:0}}
+@keyframes slide-first{0%{opacity:1;transform:scale(1.12)}16.7%{opacity:1}20.8%{opacity:0;transform:scale(1.02)}96.5%{opacity:0;transform:scale(1.12)}100%{opacity:1;transform:scale(1.12)}}
 .hero2-media::after{z-index:1}
 .hero2-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px 30px;padding:18px 180px 22px 36px;border-top:1px solid rgba(232,220,199,.18);
   font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d9cdb8;animation:intro-up 1.3s .95s cubic-bezier(.16,1,.3,1) both}
@@ -476,3 +472,10 @@ body::after{mix-blend-mode:overlay;opacity:.05}
 .pay-methods ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .pay-methods li{padding:5px 10px;border:1px solid rgba(232,220,199,.28);color:var(--ink);letter-spacing:.06em;text-transform:none;font-size:13px}
 .pay-methods .lock{width:15px;height:15px;color:var(--gold)}
+
+/* ---- À la carte album scrolls on its own (pauses under the pointer) ---- */
+.album-auto .album-track{overflow:hidden;padding-bottom:0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.album-reel{display:flex;gap:14px;width:max-content;animation:reel 70s linear infinite}
+.album-auto:hover .album-reel{animation-play-state:paused}
+@keyframes reel{to{transform:translateX(calc(-50% - 7px))}}
+@media (prefers-reduced-motion:reduce){ .album-reel{animation:none} .album-auto .album-track{overflow-x:auto} }

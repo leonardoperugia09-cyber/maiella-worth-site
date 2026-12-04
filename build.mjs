@@ -48,7 +48,7 @@ const payMethods = `<div class="pay-methods"><svg class="ic lock" viewBox="0 0 2
 
 function header(current) {
   const items = NAV.map(([href, label], i) => `<li><a class="side-link" href="${href}"${current === href || (href === 'shop.html' && current === 'vouchers.html') ? ' aria-current="page"' : ''}><span class="side-n">${String(i + 1).padStart(2, '0')}</span>${label}</a></li>`).join('')
-    + `<li><a class="side-link side-book" href="${esc(site.reserveUrl)}" target="_blank" rel="noopener"><span class="side-n">${String(NAV.length + 1).padStart(2, '0')}</span>Book a Table <span class="side-ext" aria-hidden="true">↗</span></a></li>`;
+;
   // "Get in Touch" and "Let's Chat" appear on the home page only.
   const home = current === 'index.html';
   return `<a class="skip" href="#main">Skip to content</a>
@@ -192,10 +192,12 @@ const weeklyBlock = `
 // ---------- HOME ----------
 // One screen, no scrolling: the photos change slowly behind the welcome.
 const heroSlides = [
-  ['images/wines-table.webp', 'Abruzzese wines beside the wooden Maiella menu book'],
-  ['images/table-set.webp', 'A table laid in the dining room'],
-  ['images/pasta-machine.webp', 'Spaghetti alla chitarra coming through the pasta machine'],
-  ['images/arrosticini-table.webp', 'Arrosticini held over the table with red wine']
+  ['images/arrosticini-table.webp', 'Arrosticini held over the table'],
+  ['images/home/2.webp', 'Maiella Worth lit up at night on Wandsworth Road'],
+  ['images/wines-table.webp', 'The wooden Maiella menu book beside Abruzzese wines'],
+  ['images/home/4.webp', 'Fresh pasta in the chef’s hand'],
+  ['images/home/5.webp', 'Spaghetti with clams'],
+  ['images/home/6.webp', 'Red wine poured at the bar']
 ];
 page({
   file: 'index.html', current: 'index.html', bare: true,
@@ -270,28 +272,34 @@ page({
 // headings that open one at a time; each "proposal" button opens its PDF.
 const ev = food.events;
 const accWords = { 'a-la-carte': ['À la', 'carte'], offers: ['Exclusive', 'offers'], business: ['Business', 'dining'] };
+const sectionPhotos = {
+  offers: ['Aperol spritz with an antipasto board', 'A pinsa cut at the table', 'Pasta with truffle, truffle toast and white wine', 'A table of antipasti, meatballs, focaccia and arrosticini'],
+  business: ['Guests sharing arancini around the table', 'Roast beef served at a shared table', 'A group dinner in the dining room', 'Roasted vegetables passed around the table'],
+  'private-events': ['A table set in the dining room', 'Friends raising their glasses', 'Guests talking over white wine', 'A group toasting with red wine', 'Two guests toasting with red wine']
+};
+const sectionAlbum = (id) => sectionPhotos[id] ? `<div class="album" aria-label="Photos">
+      <div class="album-track" tabindex="0">${sectionPhotos[id].map((alt, i) => `<figure><img src="images/sections/${id}/${i + 1}.webp" alt="${esc(alt)}" loading="lazy"></figure>`).join('')}</div>
+      <p class="album-hint" aria-hidden="true">Scroll ⟶</p>
+    </div>` : '';
 const accItem = (id, words, image, inner, i) => `
 <details class="acc" id="${id}" name="food">
   <summary><span class="acc-n">${String(i + 1).padStart(2, '0')}</span><span class="acc-h">${esc(words[0])} <em>${esc(words[1])}</em></span><span class="acc-plus" aria-hidden="true"></span></summary>
   <div class="acc-body">
     <div class="acc-copy">${inner}</div>
     <figure class="acc-img"><img src="${esc(image)}" alt="" loading="lazy"></figure>
-    ${id === 'a-la-carte' ? dishAlbum : ''}
+    ${id === 'a-la-carte' ? dishAlbum : sectionAlbum(id)}
   </div>
 </details>`;
 // Photos of dishes from the à la carte menu, sent by the restaurant. Scrolls sideways.
 const dishes = [
-  ['dish-vongole', 'Fresh pasta with clams'], ['dish-gnocchi-truffle', 'Gnocchi with black truffle'],
-  ['dish-pomodoro', 'Fresh pasta with tomato and basil'], ['dish-polpette', 'Meatballs in tomato sauce'],
-  ['dish-tagliatelle-almond', 'Tagliatelle with toasted almonds'], ['dish-arrosticini-grill', 'Arrosticini on the grill'],
-  ['dish-parmigiana', 'Parmigiana in a terracotta dish'], ['dish-pasta-fagioli', 'Fresh pasta with beans'],
-  ['dish-pesto', 'Tagliatelle with pesto, rocket and pine nuts'], ['dish-lasagna', 'Lasagna from the oven'],
-  ['dish-sagne-ceci', 'Fresh pasta with chickpeas and dried chilli'], ['dish-truffle-shaving', 'Truffle shaved over gnocchi'],
-  ['dish-polpette-table', 'Meatballs, greens and bread on the table']
+  'Antipasto board with burrata, cured meats, cheese and grilled vegetables',
+  'Meatballs in tomato sauce', 'Sliced roast beef with capers and a creamy sauce', 'Spaghetti with clams',
+  'Pappardelle with ragù', 'Pasta with truffle', 'Paccheri with tomato, aubergine and ricotta',
+  'Lamb shank with roasted vegetables', 'Fish fillet with a herb crust', 'Pizza with salami and mozzarella'
 ];
-const dishAlbum = `<div class="album" aria-label="Dishes from the à la carte menu">
-      <div class="album-track" tabindex="0">${dishes.map(([n, alt]) => `<figure><img src="images/dishes/${n}.webp" alt="${esc(alt)}" loading="lazy"></figure>`).join('')}</div>
-      <p class="album-hint" aria-hidden="true">Scroll ⟶</p>
+const dishFig = (alt, i, hidden) => `<figure${hidden ? ' aria-hidden="true"' : ''}><img src="images/alacarte/${i + 1}.webp" alt="${hidden ? '' : esc(alt)}" loading="lazy"></figure>`;
+const dishAlbum = `<div class="album album-auto" aria-label="Dishes from the à la carte menu">
+      <div class="album-track"><div class="album-reel">${dishes.map((a, i) => dishFig(a, i)).join('')}${dishes.map((a, i) => dishFig(a, i, true)).join('')}</div></div>
     </div>`;
 const accItems = [
   ...food.sections.map((s) => [s.id, accWords[s.id] || [s.title, ''], s.image, `
