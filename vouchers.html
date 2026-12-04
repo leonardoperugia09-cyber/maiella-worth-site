@@ -29,7 +29,7 @@
   <a class="side-brand" href="index.html" aria-label="Maiella Worth, home"><span class="brand-mark" aria-hidden="true"></span><span class="side-name">Maiella Worth</span></a>
   <button type="button" class="burger" aria-expanded="false" aria-controls="side-nav" data-burger><span></span><span></span><span class="sr">Menu</span></button>
   <nav class="side-nav" id="side-nav" aria-label="Main">
-    <ul><li><a class="side-link" href="index.html"><span class="side-n">01</span>Home</a></li><li><a class="side-link" href="story.html"><span class="side-n">02</span>Our Story</a></li><li><a class="side-link" href="menu.html"><span class="side-n">03</span>Food & Menu</a></li><li><a class="side-link" href="events.html"><span class="side-n">04</span>Events</a></li><li><a class="side-link" href="gallery.html"><span class="side-n">05</span>Gallery</a></li><li><a class="side-link" href="shop.html"><span class="side-n">06</span>Shop</a></li><li><a class="side-link" href="vouchers.html" aria-current="page"><span class="side-n">07</span>Gift Vouchers</a></li><li><a class="side-link side-book" href="https://maiellaworth.plateform.app/r/maiellaworth" target="_blank" rel="noopener"><span class="side-n">08</span>Book a Table <span class="side-ext" aria-hidden="true">↗</span></a></li></ul>
+    <ul><li><a class="side-link" href="index.html"><span class="side-n">01</span>Home</a></li><li><a class="side-link" href="story.html"><span class="side-n">02</span>Our Story</a></li><li><a class="side-link" href="menu.html"><span class="side-n">03</span>Food</a></li><li><a class="side-link" href="events.html"><span class="side-n">04</span>Events</a></li><li><a class="side-link" href="shop.html" aria-current="page"><span class="side-n">05</span>Shop & Vouchers</a></li><li><a class="side-link side-book" href="https://maiellaworth.plateform.app/r/maiellaworth" target="_blank" rel="noopener"><span class="side-n">06</span>Book a Table <span class="side-ext" aria-hidden="true">↗</span></a></li></ul>
     <div class="side-foot">
       <a class="btn btn-gold wide" href="https://maiellaworth.plateform.app/r/maiellaworth" target="_blank" rel="noopener">Book a Table</a>
       <a class="side-cart" href="cart.html" data-cart-link aria-label="Basket, 0 items"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg> Basket <span class="cart-count" data-cart-count></span></a>
@@ -40,9 +40,9 @@
 <div class="topbar">
   <a class="soc" href="https://www.instagram.com/maiellaworth/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
   <a class="soc" href="https://www.facebook.com/profile.php?id=61581222896477" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+  <a class="top-cart" href="cart.html" data-cart-link aria-label="Basket, 0 items"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Basket</span><span class="cart-count" data-cart-count></span></a>
   
 </div>
-<a class="book-fab btn btn-gold" href="https://maiellaworth.plateform.app/r/maiellaworth" target="_blank" rel="noopener">Book a Table</a>
 
 <main id="main">
 
@@ -61,6 +61,7 @@
       <label>Who is it for? <span class="opt">optional</span><input name="recipient" maxlength="80" autocomplete="off"></label>
       <label>Your message <span class="opt">optional, printed on the voucher</span><textarea name="message" rows="3" maxlength="300"></textarea></label>
       <button class="btn btn-dark wide" type="submit">Add voucher to basket</button>
+      <div class="pay-methods"><svg class="ic lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Secure payment by Stripe<ul aria-label="Payment methods"><li>Visa</li><li>Mastercard</li><li>American Express</li><li>Apple Pay</li><li>Google Pay</li></ul></div>
       <p class="form-status" role="status" aria-live="polite" data-voucher-status></p>
     </form>
     <div>
@@ -76,7 +77,7 @@
         <li><strong>Receive it by email.</strong> Each voucher has its own code, sent once the payment is confirmed.</li>
         <li><strong>Use it at the restaurant.</strong> Staff check the code at the till. Each code works once.</li>
       </ol>
-      <p class="muted small">Redeemable at Maiella Worth, 789 Wandsworth Road, London, against food and drink. Valid for 12 months from purchase. Single use. Not exchangeable for cash. <mark class="ph" title="Placeholder for the owner">TO CONFIRM BY OWNER</mark></p>
+      <p class="muted small">Redeemable at Maiella Worth, 789 Wandsworth Road, London, against food and drink. Valid for 12 months from purchase. Single use. Not exchangeable for cash.</p>
     </div>
   </div>
 </section>
@@ -101,7 +102,7 @@
     <div>
       <h2 class="f-h">Online shop</h2>
       <p>Arrosticini from 100 pieces in London and 500 elsewhere in Great Britain, with Abruzzese wine.</p>
-      <p class="f-small"><mark class="ph" title="Placeholder for the owner">TO CONFIRM BY OWNER: delivery fees, delivery days and lead time. The fees shown are placeholders.</mark></p>
+      <p class="f-small"></p>
     </div>
   </div>
   <div class="wrap footer-base">

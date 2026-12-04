@@ -32,7 +32,7 @@
       ],
       "tags": "",
       "button": "Explore Our Offers",
-      "pdf": "",
+      "pdf": "menu/weekly-offers.pdf",
       "image": "images/table-aperitivo.webp"
     },
     {
@@ -45,7 +45,7 @@
       ],
       "tags": "Business Lunch · Private Meeting Room · Corporate Dining",
       "button": "Discover Our Business Experiences",
-      "pdf": "",
+      "pdf": "menu/business-and-group-lunch.pdf",
       "image": "images/four-guests.webp"
     }
   ],
@@ -68,16 +68,16 @@
     "tagline": "Your occasion. Our passion. Lasting memories.",
     "menus": [
       {
-        "name": "Event Menu 1",
-        "pdf": ""
+        "name": "I Sapori Italiani · £38",
+        "pdf": "menu/event-i-sapori-italiani.pdf"
       },
       {
-        "name": "Event Menu 2",
-        "pdf": ""
+        "name": "Le Tradizioni · £45",
+        "pdf": "menu/event-le-tradizioni.pdf"
       },
       {
-        "name": "Event Menu 3",
-        "pdf": ""
+        "name": "Anima d’Abruzzo · £55",
+        "pdf": "menu/event-anima-d-abruzzo.pdf"
       }
     ],
     "image": "images/cheers.webp"
