@@ -125,3 +125,12 @@ if ($('[data-cart-page]')) import('./cart-page.mjs');
 if ($('[data-voucher-form]')) import('./vouchers.mjs');
 if ($('[data-staff-form]')) import('./staff.mjs');
 if ($('[data-order-complete]')) import('./order-complete.mjs');
+
+// Events: "Stay in the Loop" sends the sign-up as an email to the restaurant (no newsletter service yet).
+const nl = $('[data-newsletter]');
+if (nl) nl.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = nl.email.value.trim();
+  if (!email || !nl.email.checkValidity()) { nl.email.focus(); return; }
+  location.href = `${nl.dataset.mailto}&body=${encodeURIComponent(`Please add me to the Maiella Worth newsletter: ${email}`)}`;
+});

@@ -181,13 +181,6 @@ const pageHead = (eyebrow, title, lead, img) => `
   </div>
 </section>`;
 const allergenChips = allergens.allergens.map((a) => `<li>${esc(a)}</li>`).join('');
-const weeklyBlock = `
-<section class="weekly" aria-labelledby="weekly-h">
-  <div class="wrap">
-    <div class="sec-head reveal"><div><p class="eyebrow">Every week</p><h2 class="h2" id="weekly-h">At Maiella this week</h2></div></div>
-    <div class="weekly-grid">${site.weekly.map((w) => `<article class="wk reveal"><div class="wk-img"><img src="${esc(w.image)}" alt="" loading="lazy"></div><div class="wk-copy"><h3 class="h3">${esc(w.title)}</h3><p>${esc(w.text)}</p></div></article>`).join('')}</div>
-  </div>
-</section>`;
 
 // ---------- HOME ----------
 // One screen, no scrolling: the photos change slowly behind the welcome.
@@ -227,16 +220,39 @@ page({
 // ---------- STORY ----------
 page({
   file: 'story.html', current: 'story.html', title: 'Our Story', image: 'images/pasta-fresh.webp',
-  description: site.story.lead,
-  body: `${pageHead('Our Story', 'A family kitchen from Abruzzo.', esc(site.story.lead), 'images/pasta-fresh.webp')}
+  description: 'Born in Abruzzo. At home in London. Adi and Dani, two cousins from Abruzzo, created Maiella Worth: a family-run restaurant bringing a genuine taste of Abruzzo to London.',
+  body: `${pageHead('Our Story', 'Born in Abruzzo. At home in London.', '', 'images/pasta-fresh.webp')}
 <section class="prose-sec">
   <div class="wrap prose-grid">
     <div class="prose reveal">
-      ${site.story.body.map((p) => `<p>${ph(p)}</p>`).join('')}
-      <h2 class="h3">The family</h2>
-      <p>${ph(site.story.family)}</p>
+      <p class="eyebrow">The people behind Maiella Worth</p>
+      <h2 class="h2">Adi and Dani</h2>
+      <p class="lead-sm"><em>Two Cousins. Shared Roots. One Dream.</em></p>
+      <p>Cousins raised with the flavours and traditions of Abruzzo, Adi and Dani share a bond that goes beyond business.</p>
+      <p>After studying culinary arts in Pescara, Adi brought Dani into the world of hospitality, turning their family bond into a shared vision.</p>
+      <p>While Adi celebrates authentic Abruzzese cuisine in the kitchen, Dani brings its warmth and traditions to the dining room.</p>
+      <p>Together, they created Maiella Worth – a family-run restaurant bringing a genuine taste of Abruzzo to London.</p>
     </div>
     <figure class="tall-fig reveal"><img src="images/pappardelle-dough.webp" alt="Pappardelle dough rolled on the board" loading="lazy"><figcaption>Pasta, made on-site every morning.</figcaption></figure>
+  </div>
+</section>
+<section class="prose-sec story-name">
+  <div class="wrap story-cols">
+    <div class="prose reveal">
+      <p class="eyebrow">Our Name, Our Identity</p>
+      <p><strong>Maiella</strong> is a tribute to the majestic mountain of Abruzzo, affectionately known as La Madre – the Mother Mountain. A symbol of our roots, our heritage and our identity.</p>
+      <p><strong>Worth</strong> represents the value we place on our homeland, its traditions and the food we proudly bring to your table.</p>
+      <p>Together, Maiella Worth embodies everything we believe in and everything we consider worth celebrating.</p>
+      <p class="story-motto">Worth preserving. Worth sharing. Worth experiencing.</p>
+    </div>
+    <div class="prose reveal">
+      <p class="eyebrow">A Little Corner of Abruzzo in London</p>
+      <p>Our menu celebrates the rich culinary traditions of Abruzzo, in central Italy, using fresh, carefully selected and authentic ingredients.</p>
+      <p>Our speciality is pasta, freshly handmade in our kitchen every morning. Alongside it, we serve traditional regional dishes, complemented by a selection of wines and drinks from Abruzzo.</p>
+      <p>More than a restaurant, Maiella Worth is a place where people come together, share good food and experience the genuine warmth of Abruzzese hospitality.</p>
+      <p>A little piece of our homeland, in the heart of Wandsworth.</p>
+      <p class="story-motto">That is the Abruzzese way. Food is not fuel. It is language.</p>
+    </div>
   </div>
 </section>
 <section class="journey" data-scrub aria-labelledby="journey-h">
@@ -257,7 +273,7 @@ page({
       <p class="journey-km"><strong data-km>1,475</strong><span>km, Adriatic to South London</span></p>
       <p><strong>London SW8</strong><span>51.47° N · 0.15° W</span></p>
     </div>
-    <p class="journey-cap">${ph(site.story.family.replace(/\s*\[[^\]]*\]/g, ''))}</p>
+    <p class="journey-cap">After studying culinary arts in Pescara, Adi brought Dani into the world of hospitality.</p>
   </div>
 </section>
 <section class="trio">
@@ -525,42 +541,44 @@ const past = [
 const pastBlock = `
 <section class="past-sec" aria-labelledby="past-h">
   <div class="wrap">
-    <div class="sec-head reveal"><div><p class="eyebrow">Past events</p><h2 class="h2" id="past-h">Wine <em>tasting</em></h2></div>
-      <p>An evening of Abruzzese wines at Maiella: bottles opened at the bar, poured at the table and shared with antipasti and a lasagna from the kitchen.</p></div>
+    <div class="sec-head reveal"><div><p class="eyebrow">Past Events</p><h2 class="h2" id="past-h">Moments Worth <em>Remembering</em></h2></div>
+      <p>Good food, beautiful moments and memories shared around our table.</p></div>
     <div class="album album-wide" aria-label="Photos from the wine tasting">
       <div class="album-track" tabindex="0">${past.map(([n, alt]) => `<figure><img src="images/events/${n}.webp" alt="${esc(alt)}" loading="lazy"></figure>`).join('')}</div>
       <p class="album-hint" aria-hidden="true">Scroll ⟶</p>
     </div>
   </div>
 </section>`;
-const occImages = ['images/cheers.webp', 'images/friends-laughing.webp', 'images/table-set.webp', 'images/table-dishes.webp', 'images/four-guests.webp', 'images/two-guests.webp'];
-const occCards = ev.occasions.map((o, i) => `<li class="reveal"><a class="occ-card" href="#enquire" data-enquire="${esc(o)}"><img src="${occImages[i % occImages.length]}" alt="" loading="lazy"><span class="occ-name">${esc(o)}</span>${arrow}</a></li>`).join('');
-const biz = food.sections.find((s) => s.id === 'business');
+// Upcoming events from the restaurant. "View Upcoming Dates" goes to booking until dates are announced.
+const upcoming = [
+  { tag: 'Upcoming', title: 'New Year’s Eve at Maiella', text: 'Welcome the New Year with an unforgettable evening of Italian food, music and celebration.', cta: 'Discover More', href: 'menu/new-years-eve-2026.pdf' },
+  { tag: 'Live entertainment', title: 'Live Music Nights', text: 'An evening of great food, fine wine and live music.', cta: 'View Upcoming Dates', href: site.reserveUrl },
+  { tag: 'Wine experiences', title: 'A Journey Through Wine', text: 'Discover the character, flavours and stories of exceptional Italian wines.', cta: 'View Upcoming Dates', href: site.reserveUrl },
+  { tag: 'Seasonal celebrations', title: 'Valentine’s Day', text: 'Celebrate love over a special Italian dining experience.', cta: 'Discover More', href: site.reserveUrl }
+];
+const evCard = (e) => `<article class="ev-card reveal"><p class="eyebrow">${esc(e.tag)}</p><h3 class="ev-title">${esc(e.title)}</h3><p>${esc(e.text)}</p><a class="ev-link" href="${esc(e.href)}" target="_blank" rel="noopener">${esc(e.cta)} ${arrow}</a></article>`;
+const newsletterHref = `mailto:${site.email}?subject=${encodeURIComponent('Newsletter sign-up')}`;
 page({
-  file: 'events.html', current: 'events.html', title: 'Events & Private Dining', image: 'images/cheers.webp',
-  description: ev.body[0],
-  body: `${pageHead(esc(ev.title), esc(ev.lead), esc(ev.body[0]), 'images/cheers.webp')}
-<section class="events-sec">
+  file: 'events.html', current: 'events.html', title: 'What’s On · Events', image: 'images/cheers.webp',
+  description: 'From live music and wine tastings to seasonal celebrations and special evenings, discover what’s happening at Maiella Worth.',
+  body: `${pageHead('What’s On', 'Events at Maiella Worth', 'Good Food. Great Company. Memorable Nights.', 'images/cheers.webp')}
+<section class="ev-sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div><p class="eyebrow">${esc(ev.occasionsTitle)}</p><h2 class="h2">${esc(ev.tagline)}</h2></div>
-      <p>${esc(ev.body[1])}</p>
+    <p class="ev-intro reveal">From live music and wine tastings to seasonal celebrations and special evenings, discover what’s happening at Maiella Worth.</p>
+    <div class="sec-head reveal"><div><p class="eyebrow">Upcoming Events</p></div></div>
+    <div class="ev-grid">
+      ${upcoming.slice(0, 3).map(evCard).join('')}
+      <article class="ev-card ev-anniv reveal">
+        <p class="eyebrow">Maiella Worth · 2022–2027</p>
+        <p class="ev-big">5</p>
+        <h3 class="ev-title">Years Worth Celebrating</h3>
+        <p>Five Years. One Family. Countless Memories.</p>
+        <p class="ev-date">Sunday, 10 January 2027</p>
+      </article>
+      ${evCard(upcoming[3])}
     </div>
-    <ul class="occ-grid">${occCards}</ul>
-    <div class="center"><p class="eyebrow">Explore Our Event Menus</p><div class="btn-row center-row">${ev.menus.map((m) => pdfButton(m.name, m.pdf, 'btn btn-outline')).join('')}</div></div>
   </div>
 </section>
-<section class="fsec" id="business">
-  <div class="fsec-img"><img src="${esc(biz.image)}" alt="" loading="lazy"></div>
-  <div class="fsec-copy reveal">
-    <h2 class="h2">${esc(biz.title)}</h2>
-    <p class="fsec-lead">${esc(biz.lead)}</p>
-    ${biz.body.map((p) => `<p>${esc(p)}</p>`).join('')}
-    <p class="fsec-tags">${esc(biz.tags)}</p>
-    <div class="btn-row">${pdfButton(biz.button, biz.pdf, 'btn btn-gold')}</div>
-  </div>
-</section>
-${weeklyBlock}
 ${pastBlock}
 <section class="enquire-sec" id="enquire">
   <div class="wrap form-grid">
@@ -587,6 +605,19 @@ ${pastBlock}
       <button class="btn btn-gold wide" type="submit">Send enquiry</button>
       <p class="form-status" role="status" aria-live="polite" data-form-status></p>
     </form>
+  </div>
+</section>
+<section class="loop-sec" aria-labelledby="loop-h">
+  <div class="wrap center-text">
+    <h2 class="loop-title" id="loop-h">Stay in the Loop</h2>
+    <p>Upcoming events, exclusive experiences and the latest news from Maiella Worth, straight to your inbox.</p>
+    <p class="loop-social"><a href="${esc(site.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${icon.ig}</a><a href="${esc(site.facebook)}" target="_blank" rel="noopener" aria-label="Facebook">${icon.fb}</a></p>
+    <form class="loop-form" data-newsletter data-mailto="${esc(newsletterHref)}">
+      <label class="sr" for="nl-email">Your email address</label>
+      <input id="nl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+      <button class="btn btn-gold" type="submit">Subscribe</button>
+    </form>
+    <p class="loop-sign">Good things are always worth looking forward to.</p>
   </div>
 </section>`
 });
